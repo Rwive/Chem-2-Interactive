@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كيمياء 2-2 | منصة المراجعة التفاعلية</title>
+<meta name="description" content="منصة تعليمية تفاعلية لمنهج كيمياء 2-2: 6 فصول، 24 درسًا منقحًا، مختبر تفاعلي للحرارة والاتزان والهيدروكربونات وDNA، 30 بطاقة مراجعة، وبنك من 30 سؤالًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+/* =====================================================================
+   INSPIRED DESIGN SYSTEM: CREAM CANVAS + DARK FLOATING SIDEBAR + CHEMIFY PLATE
+   ===================================================================== */
+:root {
+  --bg: #F5F2EA;
+  --bg-mesh-1: rgba(158, 60, 106, 0.06);
+  --bg-mesh-2: rgba(248, 223, 123, 0.09);
+  --surface: #FFFFFF;
+  --surface-2: #EBECE4;
+  --surface-glass: rgba(245, 242, 234, 0.84);
+  --border: rgba(22, 24, 22, 0.09);
+  --border-strong: rgba(22, 24, 22, 0.16);
+  --text: #161816;
+  --text-muted: #4A4D45;
+  --text-subtle: #6E7168;
+
+  /* Floating Dark Ink Sidebar (Intelly inspiration) */
+  --sb-bg: #121316;
+  --sb-surface: rgba(255, 255, 255, 0.07);
+  --sb-text: #F4F2EC;
+  --sb-muted: #9D9E96;
+  --sb-active: #F6B6E0;
+  --sb-active-ink: #161316;
+
+  /* Chemify Berry Plum primary + Intelly Pastel Accents */
+  --primary: #9E3C6A;
+  --primary-hover: #832E56;
+  --primary-soft: rgba(158, 60, 106, 0.10);
+  --accent: #6F9EDB;
+  --accent-soft: rgba(111, 158, 219, 0.14);
+
+  --pastel-pink: #F6C6E3;
+  --pastel-blue: #C4DCF8;
+  --pastel-yellow: #F8E389;
+  --pastel-sage: #D8E2C8;
+
+  /* Plate tokens */
+  --plate-bg: #FBF9F4;
+  --plate-well: #E9ECE2;
+  --plate-accent: #A03E6C;
+  --plate-ring: rgba(22, 24, 22, 0.18);
+  --plate-nuc: #2B2427;
+
+  /* Calm, harmonious periodic block colors (high contrast) */
+  --blk-s: #A86B00;
+  --blk-s-bg: #FBF0C9;
+  --blk-s-bd: rgba(168, 107, 0, 0.30);
+
+  --blk-p: #9E3C6A;
+  --blk-p-bg: #F7DFEC;
+  --blk-p-bd: rgba(158, 60, 106, 0.30);
+
+  --blk-d: #2E64A3;
+  --blk-d-bg: #DCEBFC;
+  --blk-d-bd: rgba(46, 100, 163, 0.28);
+
+  --blk-f: #566E36;
+  --blk-f-bg: #E2ECD5;
+  --blk-f-bd: rgba(86, 110, 54, 0.30);
+
+  --ok: #3B7A3E;
+  --ok-soft: rgba(59, 122, 62, 0.13);
+  --bad: #C0392B;
+  --bad-soft: rgba(192, 57, 43, 0.11);
+  --amber-soft: #FBF0C9;
+  --amber-line: rgba(168, 107, 0, 0.28);
+
+  --shadow-sm: 0 4px 14px rgba(22, 24, 22, 0.04);
+  --shadow: 0 12px 30px rgba(22, 24, 22, 0.06);
+  --shadow-lg: 0 22px 48px rgba(22, 24, 22, 0.10);
+
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 26px;
+  --sidebar-w: 282px;
+  --topbar-h: 66px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0C0D11;
+  --bg-mesh-1: rgba(240, 138, 184, 0.10);
+  --bg-mesh-2: rgba(140, 192, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.075);
+  --surface-glass: rgba(12, 13, 17, 0.80);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #F4F2EC;
+  --text-muted: #C9C7BF;
+  --text-subtle: #96948C;
+
+  --sb-bg: #13151B;
+  --sb-surface: rgba(255, 255, 255, 0.07);
+  --sb-text: #F4F2EC;
+  --sb-muted: #9899A1;
+  --sb-active: #F2A0CF;
+  --sb-active-ink: #121015;
+
+  --primary: #F2A0CF;
+  --primary-hover: #F7BEDF;
+  --primary-soft: rgba(242, 160, 207, 0.14);
+  --accent: #8EC0F8;
+  --accent-soft: rgba(142, 192, 248, 0.14);
+
+  --pastel-pink: rgba(242, 160, 207, 0.18);
+  --pastel-blue: rgba(142, 192, 248, 0.18);
+  --pastel-yellow: rgba(248, 223, 123, 0.16);
+  --pastel-sage: rgba(173, 198, 135, 0.16);
+
+  --plate-bg: rgba(255, 255, 255, 0.045);
+  --plate-well: rgba(255, 255, 255, 0.07);
+  --plate-accent: #F2A0CF;
+  --plate-ring: rgba(255, 255, 255, 0.18);
+  --plate-nuc: #5A2842;
+
+  --blk-s: #F5CE63;
+  --blk-s-bg: rgba(245, 206, 99, 0.15);
+  --blk-s-bd: rgba(245, 206, 99, 0.34);
+
+  --blk-p: #F2A0CF;
+  --blk-p-bg: rgba(242, 160, 207, 0.15);
+  --blk-p-bd: rgba(242, 160, 207, 0.34);
+
+  --blk-d: #8EC0F8;
+  --blk-d-bg: rgba(142, 192, 248, 0.15);
+  --blk-d-bd: rgba(142, 192, 248, 0.34);
+
+  --blk-f: #B2D489;
+  --blk-f-bg: rgba(178, 212, 137, 0.15);
+  --blk-f-bd: rgba(178, 212, 137, 0.34);
+
+  --ok: #7DD88A;
+  --ok-soft: rgba(125, 216, 138, 0.14);
+  --bad: #F8867A;
+  --bad-soft: rgba(248, 134, 122, 0.14);
+  --amber-soft: rgba(245, 206, 99, 0.13);
+  --amber-line: rgba(245, 206, 99, 0.30);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.30);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.54);
+}
+
+/* =====================================================================
+   RESET & BASE
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(880px 500px at 82% -6%, var(--bg-mesh-1), transparent 64%),
+    radial-gradient(740px 460px at 14% 16%, var(--bg-mesh-2), transparent 60%);
+  color: var(--text);
+  line-height: 1.78;
+  font-size: 16px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .brand-name, .stat-num { font-family: "Cairo", sans-serif; line-height: 1.3; margin: 0; }
+p { margin: 0 0 0.75rem; }
+a { color: var(--primary); text-decoration: none; }
+button, input, select { font-family: inherit; }
+button { cursor: pointer; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+
+/* Card & Surface */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+:root[data-theme="dark"] .card { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* Bold Ink Pill Buttons (Intelly style) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: "Cairo", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: #141517;
+  color: #F7F5EE;
+  box-shadow: 0 8px 20px rgba(20, 21, 23, 0.18);
+}
+:root[data-theme="dark"] .btn-primary {
+  background: var(--primary);
+  color: #120E14;
+}
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover { transform: translateY(-2px); border-color: var(--primary); color: var(--primary); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+.btn svg { width: 17px; height: 17px; }
+
+/* =====================================================================
+   APP-SHELL + FLOATING DARK SIDEBAR (INTELLY STYLE)
+   ===================================================================== */
+.app-shell { display: flex; min-height: 100vh; width: 100%; overflow-x: clip; }
+
+aside.sidebar {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: var(--sidebar-w);
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  z-index: 140;
+  box-shadow: 0 22px 48px rgba(12, 13, 17, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sb-brand {
+  height: 68px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--sb-text); white-space: nowrap; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: var(--sb-active);
+  color: var(--sb-active-ink);
+}
+.brand-name { font-size: 18px; font-weight: 800; color: var(--sb-text); }
+.sb-close {
+  display: none; width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sb-text); place-items: center;
+}
+.sb-close svg { width: 17px; height: 17px; }
+
+.sb-scroll { flex: 1; overflow-y: auto; padding: 14px 12px; scrollbar-width: thin; }
+.sb-group { margin-bottom: 16px; }
+.sb-group-title {
+  font-family: "Cairo", sans-serif;
+  font-size: 11px; font-weight: 700;
+  color: var(--sb-muted);
+  padding: 0 10px 6px;
+}
+.sb-item {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; margin-bottom: 2px;
+  border-radius: 12px; border: none;
+  background: transparent; color: var(--sb-muted);
+  font-size: 13.8px; font-weight: 500; text-align: right;
+  transition: all 0.18s ease;
+}
+.sb-item:hover { background: var(--sb-surface); color: var(--sb-text); }
+.sb-item.active {
+  background: var(--sb-active);
+  color: var(--sb-active-ink);
+  font-weight: 700;
+}
+.sb-item-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.sb-item-main span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-item svg { width: 16.5px; height: 16.5px; flex-shrink: 0; }
+.sb-badge {
+  font-family: "Cairo", sans-serif;
+  font-size: 11px; font-weight: 800;
+  padding: 1px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10); color: var(--sb-muted);
+  direction: ltr; flex-shrink: 0;
+}
+.sb-item.active .sb-badge { background: rgba(20, 20, 22, 0.16); color: var(--sb-active-ink); }
+.sb-badge.done { background: #9EB76A; color: #12160D; }
+
+.sb-footer { padding: 12px 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.sb-prog-card { background: rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 11px 13px; }
+.sb-prog-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--sb-text); margin-bottom: 6px; }
+.sb-prog-top span:last-child { color: var(--sb-active); font-family: "Cairo", sans-serif; }
+.sb-prog-card .mini-bar { background: rgba(255, 255, 255, 0.12); }
+.sb-prog-card .mini-bar i { background: linear-gradient(90deg, #F6C6E3, #F8E389); }
+.sb-prog-sub { font-size: 11px; color: var(--sb-muted); margin-top: 6px; }
+
+.sb-backdrop {
+  position: fixed; inset: 0; background: rgba(12, 13, 17, 0.48); backdrop-filter: blur(4px);
+  z-index: 130; opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+}
+.sb-backdrop.open { opacity: 1; pointer-events: auto; }
+
+/* Main Column */
+.main-col {
+  flex: 1; min-width: 0;
+  margin-inline-start: calc(var(--sidebar-w) + 28px);
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+
+header.app-topbar {
+  position: sticky; top: 0; z-index: 90;
+  height: var(--topbar-h);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 26px;
+}
+.topbar-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.menu-btn {
+  display: none; width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); place-items: center;
+}
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-subtle); white-space: nowrap; overflow: hidden; }
+.breadcrumb svg { width: 15px; height: 15px; opacity: 0.55; flex-shrink: 0; }
+.breadcrumb strong { font-family: "Cairo", sans-serif; font-size: 15.5px; color: var(--text); font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+.topbar-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.prog-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap;
+}
+.theme-btn {
+  width: 40px; height: 40px; border-radius: 999px;
+  border: 1px solid var(--border); background: #141517; color: #F7F5EE;
+  display: grid; place-items: center; transition: transform 0.2s ease;
+}
+:root[data-theme="dark"] .theme-btn { background: var(--surface-2); color: var(--text); }
+.theme-btn:hover { transform: scale(1.06); }
+.theme-btn svg { width: 18px; height: 18px; }
+
+.scroll-progress { height: 3px; width: 100%; background: var(--border); overflow: hidden; }
+.scroll-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9E3C6A, #6F9EDB, #DFB448); transition: width 0.35s ease; }
+
+main.workspace {
+  flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 26px 40px;
+}
+main.workspace.wide { max-width: 1460px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* =====================================================================
+   SPOTLIGHT SCROLL-DRIVEN 3D ATOM HERO (HOME VIEW)
+   ===================================================================== */
+.spotlight-track {
+  position: relative;
+  height: 158vh;
+  margin-bottom: 24px;
+}
+.spotlight-sticky {
+  position: sticky;
+  top: calc(var(--topbar-h) + 12px);
+  height: calc(100vh - var(--topbar-h) - 28px);
+  min-height: 500px;
+  max-height: 680px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(246, 182, 224, 0.26), transparent 52%),
+    radial-gradient(circle at 22% 78%, rgba(196, 220, 248, 0.26), transparent 46%),
+    radial-gradient(circle at 80% 24%, rgba(248, 227, 137, 0.22), transparent 44%),
+    var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+:root[data-theme="dark"] .spotlight-sticky {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(242, 160, 207, 0.14), transparent 52%),
+    radial-gradient(circle at 22% 78%, rgba(142, 192, 248, 0.12), transparent 46%),
+    radial-gradient(circle at 80% 24%, rgba(245, 206, 99, 0.10), transparent 44%),
+    rgba(255, 255, 255, 0.03);
+}
+
+/* Atom layer — starts huge & centered, glides smoothly left on scroll */
+.spotlight-atom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  pointer-events: none;
+  z-index: 2;
+}
+#stage {
+  width: min(560px, 84vw);
+  height: min(560px, 82vh);
+}
+#stage canvas, #stage svg { width: 100%; height: 100%; display: block; pointer-events: auto; }
+
+/* Opening centered caption (fades out as you scroll) */
+.spotlight-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 24px 26px;
+  text-align: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.spot-kicker {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 16px; border-radius: 999px;
+  background: var(--surface-glass); backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; color: var(--primary);
+}
+.spot-kicker svg { width: 14px; height: 14px; }
+.spot-bottom-hint {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: 999px;
+  background: #141517; color: #F7F5EE;
+  font-family: "Cairo", sans-serif; font-size: 13.5px; font-weight: 700;
+  box-shadow: 0 10px 24px rgba(20, 21, 23, 0.2);
+}
+:root[data-theme="dark"] .spot-bottom-hint { background: var(--primary); color: #120E14; }
+.spot-bottom-hint svg { width: 16px; height: 16px; animation: bob 1.7s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* Copy panel (fades in on the right side as atom moves left!) */
+.spotlight-copy {
+  position: absolute;
+  right: 42px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(490px, 48%);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.spotlight-copy h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.18;
+  margin: 12px 0 14px;
+  color: var(--text);
+}
+.spotlight-copy h1 .grad { color: var(--primary); }
+.spotlight-copy p { font-size: 16px; color: var(--text-muted); line-height: 1.78; margin-bottom: 22px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+
+/* Intelly-inspired pastel metric cards */
+.pastel-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.p-stat {
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.p-stat.pink { background: var(--pastel-pink); }
+.p-stat.blue { background: var(--pastel-blue); }
+.p-stat.yellow { background: var(--pastel-yellow); }
+.p-stat.sage { background: var(--pastel-sage); }
+.p-stat b { display: block; font-family: "Cairo", sans-serif; font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.1; }
+.p-stat span { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+/* =====================================================================
+   SECTIONS, BENTO GRID, CHAPTERS, LESSONS
+   ===================================================================== */
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.sec-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft);
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+}
+.sec-tag svg { width: 14px; height: 14px; }
+.sec-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: var(--text); }
+.sec-sub { color: var(--text-muted); font-size: 15px; max-width: 62ch; margin: 4px 0 0; }
+
+.bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 15px; }
+.bento-item {
+  grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  color: inherit; padding: 20px;
+}
+.bento-item.span-6 { grid-column: span 6; }
+.bento-item.span-12 { grid-column: span 12; }
+.bento-item:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+.bento-top { display: flex; align-items: center; justify-content: space-between; }
+.ch-icon {
+  width: 42px; height: 42px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: var(--pastel-pink); color: #161816; flex-shrink: 0;
+}
+.bento-item[data-ch="2"] .ch-icon { background: var(--pastel-blue); }
+.bento-item[data-ch="3"] .ch-icon { background: var(--pastel-yellow); }
+.bento-item[data-ch="4"] .ch-icon { background: var(--pastel-sage); }
+.bento-item[data-ch="5"] .ch-icon { background: var(--pastel-pink); }
+.bento-item[data-ch="6"] .ch-icon { background: var(--pastel-blue); }
+.bento-item[data-ch="7"] .ch-icon { background: var(--pastel-yellow); }
+:root[data-theme="dark"] .ch-icon { color: var(--text); }
+.ch-icon svg { width: 20px; height: 20px; }
+.bento-pct { font-family: "Cairo", sans-serif; font-size: 12.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 2px 10px; border-radius: 999px; }
+.bento-item h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.bento-item p { font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.6; }
+.bento-foot { display: flex; flex-direction: column; gap: 5px; }
+.mini-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.mini-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9E3C6A, #6F9EDB); border-radius: 999px; transition: width 0.4s ease; }
+.bento-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-subtle); font-weight: 600; }
+
+.guide-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.guide-step { background: var(--surface-2); border-radius: 14px; padding: 14px; }
+.guide-step strong { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 4px; }
+.guide-step strong svg { width: 15px; height: 15px; color: var(--primary); }
+.guide-step span { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+.tools-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.tool-tile {
+  display: flex; align-items: center; gap: 12px; padding: 16px;
+  border-radius: 18px; background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); text-align: right; box-shadow: var(--shadow-sm); transition: all 0.2s ease;
+}
+.tool-tile:hover { transform: translateY(-3px); border-color: var(--primary); }
+.tool-tile strong { display: block; font-family: "Cairo", sans-serif; font-size: 14.5px; }
+.tool-tile small { display: block; font-size: 12px; color: var(--text-subtle); }
+
+/* Chapter Views & Lessons */
+.view-ch-progress {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 14px 18px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.vcp-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+.vcp-row strong { color: var(--primary); font-family: "Cairo", sans-serif; font-weight: 800; }
+
+.chapter-idea {
+  display: flex; gap: 12px; padding: 15px 18px; border-radius: 16px;
+  background: var(--pastel-blue); border-inline-start: 4px solid #2E64A3;
+  margin-bottom: 18px; font-size: 15px;
+}
+.chapter-idea svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; color: #2E64A3; }
+:root[data-theme="dark"] .chapter-idea svg { color: var(--accent); }
+
+.chapter-summary {
+  display: flex; gap: 12px; padding: 15px 18px; border-radius: 16px;
+  background: var(--pastel-sage); border-inline-start: 4px solid #566E36;
+  margin-top: 18px; font-size: 14.8px;
+}
+.chapter-summary svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; color: #566E36; }
+:root[data-theme="dark"] .chapter-summary svg { color: var(--ok); }
+
+details.lesson {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 13px; box-shadow: var(--shadow-sm); overflow: hidden;
+}
+details.lesson[open] { border-color: rgba(158, 60, 106, 0.30); box-shadow: var(--shadow); }
+details.lesson > summary {
+  list-style: none; cursor: pointer; padding: 17px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; user-select: none;
+}
+details.lesson > summary::-webkit-details-marker { display: none; }
+.lesson-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.lesson-num {
+  display: inline-grid; place-items: center; min-width: 44px; height: 29px; padding: 0 9px;
+  border-radius: 9px; background: var(--surface-2); color: var(--primary);
+  font-family: "Cairo", sans-serif; font-size: 13px; font-weight: 800; direction: ltr;
+}
+.lesson-title { font-family: "Cairo", sans-serif; font-size: 17.5px; font-weight: 800; color: var(--text); }
+.lesson-status { display: inline-flex; align-items: center; gap: 8px; }
+.done-dot { width: 23px; height: 23px; border-radius: 999px; border: 1.5px solid var(--border-strong); display: grid; place-items: center; color: transparent; }
+details.lesson.is-done .done-dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+.done-dot svg { width: 13px; height: 13px; }
+.chev { width: 19px; height: 19px; color: var(--text-subtle); transition: transform 0.24s ease; }
+details.lesson[open] .chev { transform: rotate(180deg); color: var(--primary); }
+
+.lesson-body { padding: 0 20px 20px; border-top: 1px solid var(--border); display: grid; gap: 14px; }
+.lesson-block { padding-top: 12px; }
+.block-label { display: inline-flex; align-items: center; gap: 6px; font-family: "Cairo", sans-serif; font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+.block-label.teal { color: #2E64A3; }
+:root[data-theme="dark"] .block-label.teal { color: var(--accent); }
+.block-label.amber { color: var(--blk-s); }
+.block-label svg { width: 14px; height: 14px; }
+
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 11px; }
+.concept-point { background: var(--surface-2); border-radius: 13px; padding: 12px 15px; font-size: 14.8px; line-height: 1.7; }
+.concept-point strong { color: var(--primary); }
+.concept-text { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+
+.formula-card {
+  background: var(--plate-bg); border: 1px solid var(--border); border-inline-start: 4px solid var(--primary);
+  border-radius: 14px; padding: 13px 16px; display: grid; gap: 8px;
+}
+.eq {
+  direction: ltr; unicode-bidi: isolate; text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px; font-weight: 700; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 8px 13px; border-radius: 10px; overflow-x: auto; white-space: nowrap;
+}
+.eq-note { font-size: 13.3px; color: var(--text-muted); direction: rtl; text-align: right; }
+.prefix-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.prefix-pill { padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; }
+
+.steps-card { background: var(--amber-soft); border: 1px solid var(--amber-line); border-radius: 14px; padding: 13px 16px; }
+ol.num-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: st; }
+ol.num-steps li { counter-increment: st; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.65; }
+ol.num-steps li::before {
+  content: counter(st); width: 23px; height: 23px; border-radius: 8px;
+  background: #141517; color: #F7F5EE;
+  font-family: "Cairo", sans-serif; font-size: 12px; font-weight: 800;
+  display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+}
+:root[data-theme="dark"] ol.num-steps li::before { background: var(--blk-s); color: #14120C; }
+
+.mark-btn {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+  padding: 7px 17px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); font-weight: 700; font-size: 13.5px;
+}
+.mark-btn.on { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.mark-btn svg { width: 16px; height: 16px; }
+
+.table-scroll { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 14.2px; min-width: 520px; }
+table.data-table th { background: var(--surface-2); font-family: "Cairo", sans-serif; font-weight: 800; padding: 11px 13px; text-align: center; border-bottom: 1px solid var(--border); }
+table.data-table td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: center; }
+table.data-table tbody tr:last-child td { border-bottom: none; }
+table.data-table tbody tr:hover td { background: var(--primary-soft); }
+.phase-box { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.phase-svg { width: 100%; max-width: 380px; background: var(--surface-2); border-radius: 16px; padding: 10px; color: var(--text); }
+
+/* Prev/Next Pager */
+.view-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+.pager-btn {
+  display: flex; align-items: center; gap: 12px; padding: 13px 18px;
+  border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); text-align: right; box-shadow: var(--shadow-sm); transition: all 0.2s ease;
+}
+.pager-btn.next { justify-content: flex-end; text-align: left; }
+.pager-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+.pager-btn small { display: block; font-size: 11.5px; color: var(--text-subtle); }
+.pager-btn b { display: block; font-family: "Cairo", sans-serif; font-size: 14.5px; }
+.pager-btn svg { width: 18px; height: 18px; color: var(--primary); }
+
+/* =====================================================================
+   PERIODIC TABLE + CHEMIFY SPECIMEN PLATE DETAIL CARD
+   ===================================================================== */
+.lens-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.lens-tabs button {
+  text-align: right; padding: 14px 16px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-sm); transition: all 0.2s ease;
+}
+.lens-tabs button b { display: flex; align-items: center; gap: 7px; font-family: "Cairo", sans-serif; font-size: 15.5px; margin-bottom: 2px; }
+.lens-tabs button small { font-size: 12.5px; color: var(--text-subtle); display: block; }
+.lens-tabs button.on { background: #141517; color: #F7F5EE; border-color: #141517; }
+.lens-tabs button.on small { color: rgba(247, 245, 238, 0.72); }
+:root[data-theme="dark"] .lens-tabs button.on { background: var(--primary); color: #120E14; border-color: var(--primary); }
+:root[data-theme="dark"] .lens-tabs button.on small { color: rgba(18, 14, 20, 0.72); }
+
+.lab-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.filters-bar, .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+.filter-lbl { font-size: 12.5px; font-weight: 700; color: var(--text-subtle); margin-inline-end: 4px; }
+.fbtn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+  border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 600; transition: all 0.16s ease;
+}
+.fbtn:hover { border-color: var(--primary); color: var(--primary); }
+.fbtn.on { background: #141517; border-color: #141517; color: #F7F5EE; }
+:root[data-theme="dark"] .fbtn.on { background: var(--primary); border-color: var(--primary); color: #120E14; }
+
+.search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.search-wrap { position: relative; flex: 1; min-width: 220px; }
+.search-wrap svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--text-subtle); pointer-events: none; }
+#find {
+  width: 100%; padding: 10px 40px 10px 16px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 14.5px;
+}
+#find:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.quick-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chipbtn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 10px; padding: 5px 12px; font-weight: 700; font-size: 13.5px; direction: ltr;
+}
+.chipbtn.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+.pt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 18px; align-items: start; }
+.pt-card { padding: 14px; }
+.tablewrap { display: grid; grid-template-columns: auto 1fr; gap: 6px; direction: ltr; }
+.ptscroll { overflow-x: auto; padding: 4px 2px 10px; min-width: 0; }
+.ptg { display: grid; grid-template-columns: 22px repeat(18, minmax(0, 1fr)); gap: 3.5px; min-width: 880px; direction: ltr; }
+.gh, .pl { font-size: 10.5px; font-weight: 700; color: var(--text-subtle); display: grid; place-items: center; }
+.rowlbl { font-size: 10.5px; font-weight: 700; color: var(--text-subtle); display: flex; align-items: center; justify-content: center; direction: rtl; }
+.ph { border: 1px dashed var(--border-strong); border-radius: 7px; font-size: 9px; display: grid; place-items: center; color: var(--text-subtle); background: var(--surface-2); }
+.el {
+  border: 1px solid var(--bd); background: var(--bg-el); color: var(--text);
+  border-radius: 8px; padding: 2px 1px; aspect-ratio: 1/1.1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.06;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.el.s { --c: var(--blk-s); --bg-el: var(--blk-s-bg); --bd: var(--blk-s-bd); }
+.el.p { --c: var(--blk-p); --bg-el: var(--blk-p-bg); --bd: var(--blk-p-bd); }
+.el.d { --c: var(--blk-d); --bg-el: var(--blk-d-bg); --bd: var(--blk-d-bd); }
+.el.f { --c: var(--blk-f); --bg-el: var(--blk-f-bg); --bd: var(--blk-f-bd); }
+.el small { font-size: 8.5px; font-weight: 600; color: var(--text-subtle); }
+.el b { font-size: 13px; font-weight: 800; color: var(--text); }
+.el em { display: block; font-style: normal; font-size: 8px; color: var(--text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; }
+.el:hover { transform: scale(1.17); z-index: 5; box-shadow: var(--shadow); }
+.el.dim { opacity: 0.14; filter: grayscale(0.5); }
+.el.sel { outline: 2.5px solid var(--primary); z-index: 6; transform: scale(1.19); }
+.el.hl2 { outline: 2.5px solid var(--text); z-index: 4; }
+.el.heat { background: color-mix(in srgb, var(--primary) var(--hp), var(--surface)); border-color: color-mix(in srgb, var(--primary) 55%, transparent); }
+.el.heat.hi b, .el.heat.hi small, .el.heat.hi em { color: #FFFFFF; }
+
+.vside { display: none; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; padding: 34px 0 70px; }
+.vside .vl { writing-mode: vertical-rl; white-space: nowrap; }
+.vline { flex: 1; width: 3px; background: currentColor; position: relative; border-radius: 3px; min-height: 60px; }
+.vline::after { content: ""; position: absolute; bottom: -2px; left: -5.5px; border-top: 10px solid currentColor; border-left: 7px solid transparent; border-right: 7px solid transparent; }
+.hbar { display: none; align-items: center; gap: 8px; margin: 0 0 8px 24px; font-size: 12px; font-weight: 700; min-width: 856px; }
+.hbar .line { flex: 1; height: 3px; background: currentColor; position: relative; border-radius: 3px; }
+.hbar .line::after { content: ""; position: absolute; right: -2px; top: -5.5px; border-left: 10px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.tablewrap.trend .vside, .tablewrap.trend .hbar { display: flex; }
+
+.legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.blk-chip { display: inline-flex; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.blk-chip.s { background: var(--blk-s-bg); color: var(--blk-s); }
+.blk-chip.p { background: var(--blk-p-bg); color: var(--blk-p); }
+.blk-chip.d { background: var(--blk-d-bg); color: var(--blk-d); }
+.blk-chip.f { background: var(--blk-f-bg); color: var(--blk-f); }
+.heatleg { display: none; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-subtle); margin-top: 10px; }
+.heatleg i { flex: 1; min-width: 100px; max-width: 220px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--surface-2), var(--primary)); }
+
+/* CHEMIFY SPECIMEN PLATE DETAIL CARD */
+.detail-card {
+  position: sticky; top: calc(var(--topbar-h) + 16px);
+  max-height: calc(100vh - var(--topbar-h) - 32px);
+  overflow-y: auto;
+  background: var(--plate-bg);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 20px;
+}
+.detail-card .corner {
+  position: absolute; width: 14px; height: 14px; pointer-events: none;
+  border-color: var(--plate-accent); border-style: solid; opacity: 0.55;
+}
+.detail-card .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.detail-card .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.detail-card .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.detail-card .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.plate-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--text-subtle); font-weight: 700; margin-bottom: 12px; direction: ltr; }
+.plate-pill { border: 1px solid var(--plate-accent); color: var(--plate-accent); border-radius: 999px; padding: 2px 9px; font-size: 10.5px; direction: rtl; }
+.plate-hero { display: flex; gap: 12px; align-items: stretch; margin-bottom: 12px; }
+.plate-sym-box {
+  width: 92px; flex-shrink: 0; border-radius: 16px;
+  border: 1.5px solid var(--plate-accent); background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; direction: ltr;
+}
+.plate-sym-box small { font-size: 11px; color: var(--plate-accent); font-weight: 700; align-self: flex-start; padding-left: 6px; }
+.plate-sym-box b { font-family: "Cairo", sans-serif; font-size: 36px; font-weight: 900; line-height: 1; color: var(--text); }
+.plate-sym-box span { font-size: 10.5px; color: var(--text-subtle); margin-top: 2px; }
+.plate-title-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.plate-title-col h3 { font-size: 21px; font-weight: 900; color: var(--text); }
+.plate-sub { font-size: 11px; color: var(--text-subtle); font-weight: 600; direction: ltr; text-align: right; }
+.plate-kv { display: flex; justify-content: space-between; background: var(--plate-well); border-radius: 8px; padding: 4px 10px; font-size: 12px; }
+.plate-kv span { color: var(--text-subtle); }
+.plate-kv b { color: var(--text); direction: ltr; }
+
+.plate-bohr-wrap {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--plate-well); border-radius: 16px; padding: 10px 8px 12px; margin-bottom: 12px;
+}
+.plate-bohr-svg { width: 158px; height: 158px; display: block; }
+.plate-dist-pill {
+  margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--plate-accent);
+  background: var(--surface); border: 1px solid var(--plate-accent);
+  border-radius: 999px; padding: 2px 12px;
+}
+.plate-cfg-box {
+  background: var(--plate-well); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.plate-lbl { font-size: 10.5px; color: var(--text-subtle); font-weight: 700; }
+.plate-cfg { font-size: 13.5px; font-weight: 800; color: var(--plate-accent); }
+.plate-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.plate-grid4 div { background: var(--plate-well); border-radius: 10px; padding: 7px 4px; text-align: center; }
+.plate-grid4 b { display: block; font-family: "Cairo", sans-serif; font-size: 16px; color: var(--text); }
+.plate-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.plate-tag-pill {
+  font-size: 11.5px; font-weight: 700; color: var(--plate-accent);
+  border: 1px solid rgba(160, 62, 108, 0.35); background: var(--surface);
+  border-radius: 999px; padding: 2px 10px;
+}
+.cfg { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+details.how-extract { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+details.how-extract summary { cursor: pointer; font-family: "Cairo", sans-serif; font-weight: 800; font-size: 13.5px; color: var(--primary); margin-bottom: 6px; }
+details.how-extract ol { margin: 0; padding-inline-start: 18px; font-size: 13px; color: var(--text-muted); display: grid; gap: 4px; }
+
+/* Lab Simulators & Charts */
+.lab-panel { margin-top: 22px; }
+.lab-panel h3.pt-title { font-size: 21px; font-weight: 800; margin-bottom: 12px; }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.tl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tl button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 15px; padding: 13px; text-align: center; }
+.tl button b { display: block; font-family: "Cairo", sans-serif; font-size: 15.5px; color: var(--primary); }
+.tl button small { font-size: 12.5px; color: var(--text-subtle); }
+.tl button.on { border-color: var(--primary); background: var(--primary-soft); }
+
+.note-box { display: flex; gap: 10px; border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 14.5px; }
+.note-box.imp { background: var(--pastel-blue); border-inline-start: 4px solid #2E64A3; }
+.note-box.warn { background: var(--amber-soft); border-inline-start: 4px solid var(--blk-s); }
+.note-tag { font-family: "Cairo", sans-serif; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #141517; color: #F7F5EE; margin-inline-end: 6px; }
+
+.trend-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px; box-shadow: var(--shadow-sm); }
+.trend-card h4 { font-size: 15.5px; margin-bottom: 2px; }
+.trend-card p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+.up { color: var(--ok); font-weight: 800; }
+.down { color: var(--bad); font-weight: 800; }
+
+.bars { display: flex; gap: 8px; align-items: flex-end; padding: 12px 4px 0; direction: ltr; }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.bar .val { font-size: 11px; color: var(--text-subtle); height: 18px; font-weight: 600; }
+.bar .col { height: 170px; display: flex; align-items: flex-end; width: 100%; justify-content: center; }
+.bar i { display: block; width: 70%; border-radius: 9px 9px 2px 2px; background: linear-gradient(180deg, #E396C1, #9E3C6A); height: 0; transition: height 0.55s ease; }
+.bar.hl i { background: linear-gradient(180deg, #F8867A, #C0392B); }
+.bar.hl2 i { background: linear-gradient(180deg, #B2D489, #566E36); }
+.bar em { font-style: normal; font-weight: 800; margin-top: 5px; font-size: 13px; text-align: center; }
+.bar em small { display: block; color: var(--bad); font-size: 10px; }
+
+.ionstage { height: 220px; position: relative; background: var(--surface-2); border-radius: 18px; margin: 12px 0; overflow: hidden; }
+.ionstage .ring, .ionstage .circ { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); transition: width 0.6s ease, height 0.6s ease, background 0.4s ease; }
+.ionstage .ring { border: 2px dashed var(--text-subtle); }
+.ionstage .circ { display: grid; place-items: center; font-family: "Cairo", sans-serif; font-weight: 800; font-size: 18px; color: #fff; direction: ltr; }
+.bohrs { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+.bohrs figure { margin: 0; text-align: center; }
+.bohrs figcaption { font-weight: 700; direction: ltr; font-size: 13.5px; }
+.app-card { display: flex; gap: 12px; align-items: flex-start; }
+.app-icon { width: 44px; height: 44px; border-radius: 13px; background: var(--pastel-pink); color: #161816; display: grid; place-items: center; flex-shrink: 0; }
+:root[data-theme="dark"] .app-icon { color: var(--primary); }
+
+/* Formula Sheet & Review Keys */
+.laws-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.law-card h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 12px; }
+.law-list { display: grid; gap: 8px; }
+.keys-list { display: grid; gap: 9px; margin-top: 12px; }
+.key-item { display: flex; gap: 11px; padding: 12px 15px; border-radius: 13px; background: var(--surface-2); cursor: pointer; font-size: 14.8px; }
+.key-item input { width: 19px; height: 19px; accent-color: var(--primary); margin-top: 4px; flex-shrink: 0; }
+.key-item input:checked + span { text-decoration: line-through; color: var(--text-subtle); }
+
+/* 3D Flip Cards */
+.fc-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.fc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.fc { perspective: 1100px; height: 200px; }
+.fc-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); transform-style: preserve-3d; cursor: pointer; }
+.fc.flip .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--radius); padding: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  box-shadow: var(--shadow); overflow-y: auto;
+}
+.fc-front { background: var(--surface); border: 1px solid var(--border); font-weight: 700; font-size: 15px; }
+.fc-front .fc-cat { position: absolute; top: 11px; right: 11px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--pastel-pink); color: #161816; }
+:root[data-theme="dark"] .fc-front .fc-cat { color: var(--primary); }
+.fc-hint { position: absolute; bottom: 10px; font-size: 11px; color: var(--text-subtle); display: inline-flex; align-items: center; gap: 4px; }
+.fc-hint svg { width: 12px; height: 12px; }
+.fc-back { background: #141517; color: #F7F5EE; transform: rotateY(180deg); font-size: 14.8px; font-weight: 600; line-height: 1.7; }
+:root[data-theme="dark"] .fc-back { background: linear-gradient(145deg, #9E3C6A, #2E64A3); color: #FFFFFF; }
+
+/* Quiz Arena */
+.quiz-card { padding: 26px; max-width: 820px; margin: 0 auto; }
+.q-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 14px; color: var(--text-muted); font-weight: 600; }
+.q-topic { padding: 4px 12px; border-radius: 999px; background: var(--pastel-blue); color: #161816; font-size: 12px; font-weight: 700; }
+:root[data-theme="dark"] .q-topic { color: var(--accent); }
+.q-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-bottom: 20px; }
+.q-bar i { display: block; height: 100%; background: linear-gradient(90deg, #9E3C6A, #6F9EDB); width: 0%; transition: width 0.35s ease; }
+.q-text { font-family: "Cairo", sans-serif; font-size: 19.5px; font-weight: 800; margin-bottom: 16px; }
+.q-opts { display: grid; gap: 9px; }
+.opt {
+  width: 100%; text-align: right; padding: 13px 17px; border-radius: 14px;
+  border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font-size: 15px; font-weight: 500; transition: all 0.16s ease;
+}
+.opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); font-weight: 700; }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.q-feed { margin-top: 14px; border-radius: 14px; padding: 13px 16px; font-size: 14.5px; border-inline-start: 4px solid var(--primary); background: var(--surface-2); }
+.q-feed.is-ok { border-inline-start-color: var(--ok); background: var(--ok-soft); }
+.q-feed.is-bad { border-inline-start-color: var(--bad); background: var(--bad-soft); }
+.q-feed b { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-family: "Cairo", sans-serif; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.score-view { text-align: center; padding: 14px 0; }
+.score-ring { width: 148px; height: 148px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: conic-gradient(var(--primary) calc(var(--pct) * 1%), var(--surface-2) 0); }
+.score-ring span { width: 116px; height: 116px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-family: "Cairo", sans-serif; font-size: 27px; font-weight: 900; color: var(--primary); }
+.score-view .q-actions { justify-content: center; }
+
+footer.site-footer {
+  margin-top: auto; padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-glass);
+  text-align: center; font-family: "Cairo", sans-serif; font-size: 14.5px; font-weight: 700; color: var(--text-muted);
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================================== */
+@media (max-width: 1140px) {
+  .pt-layout { grid-template-columns: 1fr; }
+  .detail-card { position: static; max-height: none; }
+  .bento-item, .bento-item.span-6 { grid-column: span 6; }
+  .fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+  aside.sidebar { top: 0; right: 0; bottom: 0; border-radius: 0; transform: translateX(100%); }
+  aside.sidebar.open { transform: translateX(0); }
+  .sb-close, .menu-btn { display: grid; }
+  .main-col { margin-inline-start: 0; }
+}
+@media (max-width: 900px) {
+  .spotlight-copy {
+    right: 20px; left: 20px; bottom: 20px; top: auto; transform: none; width: auto;
+    background: var(--surface-glass); backdrop-filter: blur(14px);
+    padding: 18px; border-radius: 20px; border: 1px solid var(--border);
+  }
+  .spotlight-copy h1 { font-size: 26px; margin: 6px 0 8px; }
+  .pastel-stats { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .p-stat b { font-size: 18px; }
+}
+@media (max-width: 680px) {
+  main.workspace { padding: 14px 12px 28px; }
+  header.app-topbar { padding: 0 12px; }
+  .prog-pill, .breadcrumb .bc-root { display: none; }
+  .bento-item, .bento-item.span-6 { grid-column: span 12; }
+  .guide-strip, .laws-grid, .lens-tabs, .g2, .g3, .g4, .tl, .phase-box, .tools-strip, .view-pager { grid-template-columns: 1fr; }
+  .fc-grid { grid-template-columns: 1fr; }
+  .pager-btn.next { justify-content: flex-start; text-align: right; }
+  .pastel-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+
+/* =====================================================================
+   CLEAN WELCOME HERO (Instant open, no giant atom / scroll hijack)
+   ===================================================================== */
+.welcome-hero {
+  background: var(--plate-bg, var(--surface));
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: clamp(24px, 3.5vw, 40px);
+  box-shadow: var(--shadow-md, 0 12px 30px rgba(15,23,42,.06));
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -10%;
+  width: 340px;
+  height: 340px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(246, 182, 224, 0.28), transparent 68%);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .welcome-hero::before {
+  background: radial-gradient(circle, rgba(242, 160, 207, 0.14), transparent 68%);
+}
+.welcome-main {
+  position: relative;
+  z-index: 1;
+}
+.welcome-main h1 {
+  font-size: clamp(26px, 3.6vw, 42px);
+  font-weight: 900;
+  line-height: 1.18;
+  margin: 14px 0 12px;
+  color: var(--text);
+}
+.welcome-main p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+  max-width: 58ch;
+}
+.welcome-main .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.welcome-stats {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 0 !important;
+}
+.welcome-stats .p-stat {
+  text-decoration: none;
+  color: inherit;
+  padding: 20px 18px !important;
+  border-radius: 20px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.welcome-stats .p-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.welcome-stats .p-stat b {
+  font-size: clamp(26px, 2.8vw, 34px) !important;
+  line-height: 1.1;
+}
+.welcome-stats .p-stat span {
+  font-size: 13.5px !important;
+  font-weight: 700;
+}
+@media (max-width: 960px) {
+  .welcome-hero {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .welcome-hero {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .welcome-stats .p-stat {
+    padding: 15px 14px !important;
+  }
+}
+
+
+/* Unified Notes Checklist Styling */
+.keys-list { display: grid; gap: 10px; margin-top: 14px; }
+.key-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px; border-radius: 14px;
+  background: var(--plate-well, rgba(15,23,42,0.035));
+  border: 1px solid var(--border-strong);
+  cursor: pointer; font-size: 14.5px; line-height: 1.65;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.key-item:hover { border-color: var(--primary); }
+.key-item input[type="checkbox"] {
+  width: 18px; height: 18px; margin-top: 3px;
+  accent-color: var(--primary); flex-shrink: 0; cursor: pointer;
+}
+.key-item:has(input:checked) {
+  background: var(--pastel-sage);
+  border-color: rgba(77,124,82,0.35);
+  color: #182018;
+}
+.key-item:has(input:checked) span { text-decoration: line-through; opacity: 0.78; }
+
+
+
+/* Chemistry 2-2 Interactive Lab Tools (exact palette tokens) */
+.lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.lab-tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text-muted); font-family: "Cairo", sans-serif;
+  font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all 0.2s ease;
+}
+.lab-tab:hover { border-color: var(--primary); color: var(--text); }
+.lab-tab.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(158, 60, 106, 0.22);
+}
+:root[data-theme="dark"] .lab-tab.active { color: #120E14; }
+.lab-pane { display: none; }
+.lab-pane.active { display: block; }
+.lab-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lab-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.lab-field label { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.lab-field input, .lab-field select {
+  padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--border-strong); background: var(--bg);
+  color: var(--text); font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 14.5px; outline: none;
+}
+.lab-field input:focus, .lab-field select:focus { border-color: var(--primary); }
+.lab-result {
+  background: var(--plate-well, rgba(158,60,106,0.06));
+  border: 1px solid var(--border-strong); border-radius: 18px;
+  padding: 18px; margin-top: 12px;
+}
+.lab-big {
+  font-family: "Cairo", sans-serif; font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 900; color: var(--primary); direction: ltr; text-align: center; margin: 6px 0;
+}
+.lab-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 800;
+  background: var(--pastel-sage); color: #182018;
+}
+.lab-pill.exo { background: var(--pastel-pink); color: #3D1428; }
+.lab-pill.endo { background: var(--pastel-blue); color: #12263F; }
+.lab-pill.warn { background: var(--pastel-yellow); color: #3A2E07; }
+.dna-seq-out {
+  direction: ltr; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px; font-weight: 700; letter-spacing: 1px;
+  word-break: break-all; color: var(--primary); text-align: center;
+}
+.pct-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.pct-chip {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 12px; padding: 8px; text-align: center; font-family: "Cairo", sans-serif;
+}
+.pct-chip b { display: block; font-size: 15px; color: var(--text); }
+.pct-chip span { font-size: 12px; color: var(--text-muted); font-weight: 700; }
+.laws-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.law-box code {
+  direction: ltr; unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px; background: var(--plate-well, rgba(15,23,42,0.05));
+  padding: 2px 6px; border-radius: 6px; color: var(--text);
+}
+.apps-box {
+  margin-top: 20px; background: var(--plate-bg, var(--surface));
+  border: 1px solid var(--border-strong); border-radius: 20px; padding: 20px 22px;
+}
+.apps-box h4 {
+  font-size: 16px; font-weight: 800; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 8px; color: var(--primary);
+}
+.apps-box ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.apps-box li { font-size: 14.3px; line-height: 1.7; color: var(--text-muted); }
+@media (max-width: 860px) { .lab-grid-2, .laws-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pct-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
+    <div class="sb-brand">
+      <a href="#home" data-go="home" class="brand" aria-label="الرئيسية - كيمياء 2-2">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3.6" fill="currentColor"/>
+            <ellipse cx="16" cy="16" rx="13" ry="5.5" stroke="currentColor" stroke-width="2"/>
+            <ellipse cx="16" cy="16" rx="13" ry="5.5" stroke="currentColor" stroke-width="2" transform="rotate(60 16 16)"/>
+            <ellipse cx="16" cy="16" rx="13" ry="5.5" stroke="currentColor" stroke-width="2" transform="rotate(120 16 16)"/>
+          </svg>
+        </span>
+        <span class="brand-name">كيمياء 2-2</span>
+      </a>
+      <button type="button" class="sb-close" id="sbClose" aria-label="إغلاق القائمة"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="sb-scroll">
+      <div class="sb-group">
+        <div class="sb-group-title">المنصة</div>
+        <button type="button" class="sb-item" data-go="home">
+          <span class="sb-item-main"><i data-lucide="home"></i><span>لوحة البداية</span></span>
+        </button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-group-title">الفصول الستة (24 درسًا)</div>
+        <button type="button" class="sb-item" data-go="ch1"><span class="sb-item-main"><i data-lucide="flame"></i><span>1. الطاقة والتغيرات</span></span><span class="sb-badge" id="sb-ch-1">0/4</span></button>
+        <button type="button" class="sb-item" data-go="ch2"><span class="sb-item-main"><i data-lucide="gauge"></i><span>2. سرعة التفاعلات</span></span><span class="sb-badge" id="sb-ch-2">0/3</span></button>
+        <button type="button" class="sb-item" data-go="ch3"><span class="sb-item-main"><i data-lucide="scale"></i><span>3. الاتزان الكيميائي</span></span><span class="sb-badge" id="sb-ch-3">0/3</span></button>
+        <button type="button" class="sb-item" data-go="ch4"><span class="sb-item-main"><i data-lucide="hexagon"></i><span>4. الهيدروكربونات</span></span><span class="sb-badge" id="sb-ch-4">0/5</span></button>
+        <button type="button" class="sb-item" data-go="ch5"><span class="sb-item-main"><i data-lucide="flask-conical"></i><span>5. المشتقات العضوية</span></span><span class="sb-badge" id="sb-ch-5">0/5</span></button>
+        <button type="button" class="sb-item" data-go="ch6"><span class="sb-item-main"><i data-lucide="dna"></i><span>6. الجزيئات الحيوية</span></span><span class="sb-badge" id="sb-ch-6">0/4</span></button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-group-title">الأدوات والمراجعة</div>
+        <button type="button" class="sb-item" data-go="lab"><span class="sb-item-main"><i data-lucide="flask-conical"></i><span>المختبر التفاعلي</span></span></button>
+        <button type="button" class="sb-item" data-go="laws"><span class="sb-item-main"><i data-lucide="sigma"></i><span>ورقة القوانين</span></span></button>
+        <button type="button" class="sb-item" data-go="notes"><span class="sb-item-main"><i data-lucide="clipboard-check"></i><span>ملاحظات سريعة</span></span><span class="sb-badge" id="sb-notes">0/6</span></button>
+        <button type="button" class="sb-item" data-go="cards"><span class="sb-item-main"><i data-lucide="layers"></i><span>بطاقات المراجعة</span></span><span class="sb-badge">30</span></button>
+        <button type="button" class="sb-item" data-go="quiz"><span class="sb-item-main"><i data-lucide="badge-check"></i><span>بنك الأسئلة</span></span><span class="sb-badge">30</span></button>
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="sb-prog-card">
+        <div class="sb-prog-top"><span>إنجازك الكلي</span><span id="sbTotalPct">0%</span></div>
+        <div class="mini-bar"><i id="sbTotalBar"></i></div>
+        <div class="sb-prog-sub" id="sbTotalSub">0/24 درس • 0/30 سؤال</div>
+      </div>
+    </div>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+
+  <div class="main-col">
+    <header class="app-topbar">
+      <div class="topbar-right">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="فتح القائمة الجانبية"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb" aria-live="polite">
+          <span class="bc-root" id="bcRoot">المنصة</span>
+          <i data-lucide="chevron-left" class="bc-root"></i>
+          <strong id="bcTitle">لوحة البداية</strong>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <span class="prog-pill" id="progtext">0/24 درس • 0/30 سؤال</span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح أو الليلي" title="تبديل الوضع"><i data-lucide="moon" id="themeIcon"></i></button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <!-- HOME VIEW -->
+      <div class="view active" id="view-home" data-view="home">
+        <div class="wrap">
+          <div class="welcome-hero" id="welcomeHero">
+            <div class="welcome-main">
+              <span class="spot-kicker"><i data-lucide="sparkles"></i> كيمياء 2-2 • منصة المراجعة التفاعلية</span>
+              <h1>كيمياء 2-2، <span class="grad">بطريقة تفاعلية ومرتّبة</span></h1>
+              <p>ملخص منهجي منقّح يضم 6 فصول و24 درسًا، مع مختبر تفاعلي للحرارة والاتزان والهيدروكربونات وDNA، و30 بطاقة مراجعة، وبنك من 30 سؤالًا بتصحيح فوري.</p>
+              <div class="hero-cta">
+                <button type="button" class="btn btn-primary" data-go="ch1"><i data-lucide="play"></i> ابدئي من الفصل الأول</button>
+                <button type="button" class="btn btn-secondary" data-go="lab"><i data-lucide="flask-conical"></i> المختبر التفاعلي</button>
+                <button type="button" class="btn btn-secondary" data-go="cards"><i data-lucide="layers"></i> بطاقات المراجعة</button>
+              </div>
+            </div>
+            <div class="pastel-stats welcome-stats">
+              <a href="#ch1" data-go="ch1" class="p-stat pink"><b>6</b><span>فصول دراسية</span></a>
+              <a href="#ch1" data-go="ch1" class="p-stat blue"><b>24</b><span>درسًا منقّحًا</span></a>
+              <a href="#cards" data-go="cards" class="p-stat yellow"><b>30</b><span>بطاقة مراجعة</span></a>
+              <a href="#quiz" data-go="quiz" class="p-stat sage"><b>30</b><span>سؤال مراجعة</span></a>
+            </div>
+          </div>
+
+          <div style="margin-top:26px">
+            <div class="sec-head">
+              <div>
+                <span class="sec-tag"><i data-lucide="layout-grid"></i> خريطة المنهج</span>
+                <h2>الفصول الستة ونسبة الإنجاز</h2>
+                <p class="sec-sub">تتبّعي تقدمك في كل فصل تلقائيًا عند تعليم الدروس كمنجزة، مع حفظ محلي داخل متصفحك.</p>
+              </div>
+            </div>
+            <div class="bento-grid">
+      <a href="#ch1" data-go="ch1" class="card bento-item span-4 gsap-reveal" data-ch="1">
+        <div>
+          <div class="bento-top"><span class="ch-icon"><i data-lucide="flame"></i></span><span class="bento-pct" id="pct-1">0%</span></div>
+          <h3 style="margin-top:12px">الفصل 1: الطاقة والتغيرات الكيميائية</h3>
+          <p>4 دروس • صفحات الكتاب 10–47</p>
+        </div>
+        <div class="bento-foot">
+          <div class="mini-bar"><i id="bar-1"></i></div>
+          <div class="bento-meta"><span>4 دروس</span><span id="cnt-1">0 / 4</span></div>
+        </div>
+      </a>
+
+      <a href="#ch2" data-go="ch2" class="card bento-item span-4 gsap-reveal" data-ch="2">
+        <div>
+          <div class="bento-top"><span class="ch-icon"><i data-lucide="gauge"></i></span><span class="bento-pct" id="pct-2">0%</span></div>
+          <h3 style="margin-top:12px">الفصل 2: سرعة التفاعلات الكيميائية</h3>
+          <p>3 دروس • صفحات الكتاب 48–75</p>
+        </div>
+        <div class="bento-foot">
+          <div class="mini-bar"><i id="bar-2"></i></div>
+          <div class="bento-meta"><span>3 دروس</span><span id="cnt-2">0 / 3</span></div>
+        </div>
+      </a>
+
+      <a href="#ch3" data-go="ch3" class="card bento-item span-4 gsap-reveal" data-ch="3">
+        <div>
+          <div class="bento-top"><span class="ch-icon"><i data-lucide="scale"></i></span><span class="bento-pct" id="pct-3">0%</span></div>
+          <h3 style="margin-top:12px">الفصل 3: الاتزان الكيميائي</h3>
+          <p>3 دروس • صفحات الكتاب 76–117</p>
+        </div>
+        <div class="bento-foot">
+          <div class="mini-bar"><i id="bar-3"></i></div>
+          <div class="bento-meta"><span>3 دروس</span><span id="cnt-3">0 / 3</span></div>
+        </div>
+      </a>
+
+      <a href="#ch4" data-go="ch4" class="card bento-item span-4 gsap-reveal" data-ch="4">
+        <div>
+          <div class="bento-top"><span class="ch-icon"><i data-lucide="hexagon"></i></span><span class="bento-pct" id="pct-4">0%</span></div>
+          <h3 style="margin-top:12px">الفصل 4: الهيدروكربونات</h3>
+          <p>5 دروس • صفحات الكتاب 118–165</p>
+        </div>
+        <div class="bento-foot">
+          <div class="mini-bar"><i id="bar-4"></i></div>
+          <div class="bento-meta"><span>5 دروس</span><span id="cnt-4">0 / 5</span></div>
+        </div>
+      </a>
+
+      <a href="#ch5" data-go="ch5" class="card bento-item span-4 gsap-reveal" data-ch="5">
+        <div>
+          <div class="bento-top"><span class="ch-icon"><i data-lucide="flask-conical"></i></span><span class="bento-pct" id="pct-5">0%</span></div>
+          <h3 style="margin-top:12px">الفصل 5: مشتقات المركبات الهيدروكربونية وتفاعلاتها</h3>
+          <p>5 دروس • صفحات الكتاب 166–207</p>
+        </div>
+        <div class="bento-foot">
+          <div class="mini-bar"><i id="bar-5"></i></div>
+          <div class="bento-meta"><span>5 دروس</span><span id="cnt-5">0 / 5</span></div>
+        </div>
+      </a>
+
+      <a href="#ch6" data-go="ch6" class="card bento-item span-4 gsap-reveal" data-ch="6">
+        <div>
+          <div class="bento-top"><span class="ch-icon"><i data-lucide="dna"></i></span><span class="bento-pct" id="pct-6">0%</span></div>
+          <h3 style="margin-top:12px">الفصل 6: المركبات العضوية الحيوية</h3>
+          <p>4 دروس • صفحات الكتاب 208–237</p>
+        </div>
+        <div class="bento-foot">
+          <div class="mini-bar"><i id="bar-6"></i></div>
+          <div class="bento-meta"><span>4 دروس</span><span id="cnt-6">0 / 4</span></div>
+        </div>
+      </a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTERS 1..6 -->
+      
+    <div class="view" id="view-ch1" data-view="ch1">
+      <div class="view-ch-progress">
+        <div class="vcp-row">
+          <span>تقدمك في هذا الفصل</span>
+          <strong id="vcp-txt-1">0% مكتمل</strong>
+        </div>
+        <div class="mini-bar"><i id="vcp-bar-1"></i></div>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag"><i data-lucide="flame"></i> الفصل 1 • صفحات الكتاب 10–47</span>
+            <h2>الطاقة والتغيرات الكيميائية</h2>
+          </div>
+        </div>
+        <div class="chapter-idea"><i data-lucide="lightbulb"></i><span><b>الفكرة المحورية:</b> يربط الفصل بين حفظ الطاقة وقياس انتقال الحرارة ووصفه بالمعادلات الحرارية، ثم يتيح حساب تغير المحتوى الحراري مباشرة أو بصورة غير مباشرة بقانون هس وحرارات التكوين القياسية. الإشارة الموجبة تعني امتصاص الحرارة والسالبة تعني انطلاقها، وتظل الحالات الفيزيائية والمعاملات الموزونة جزءًا أساسيًا من أي حساب حراري.</span></div>
+        
+    <details class="lesson gsap-reveal" id="l1-1" open>
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">1-1</span><span class="lesson-title">الطاقة</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">الطاقة هي القدرة على بذل شغل أو إنتاج حرارة، ويمكن أن تتحول من صورة إلى أخرى أو تنتقل بين الأجسام دون أن تُستحدث أو تفنى. ترتبط الطاقة الحركية بالحركة العشوائية لجسيمات المادة، بينما تعتمد طاقة الوضع الكيميائية على نوع الذرات وترتيبها وعدد الروابط وقوتها.</div>
+            <div class="concept-point">ينص قانون حفظ الطاقة على أن الطاقة تتحول بين صور مختلفة ولا تُستحدث ولا تفنى (القانون الأول للديناميكا الحرارية).</div><div class="concept-point">طاقة الوضع الكيميائية مخزنة في الروابط الكيميائية، وتتأثر بعدد الذرات وأنواعها وترتيبها وقوى الروابط.</div><div class="concept-point">ارتفاع درجة الحرارة يزيد الحركة العشوائية لجسيمات المادة، أي يزيد من طاقتها الحركية.</div><div class="concept-point">الحرارة q طاقة تنتقل من الجسم الأسخن إلى الجسم الأبرد؛ فقدانها يخفض الحرارة وامتصاصها يرفعها.</div><div class="concept-point">الجول J وحدة الطاقة في النظام الدولي، وتُستخدم السعرات cal والسعرات الغذائية Cal والكيلوجول kJ مع عوامل تحويل محددة.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">1 J = 0.2390 cal    |    1 cal = 4.184 J<br>1 Cal = 1000 cal = 1 kcal    |    1 kJ = 1000 J</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>لتحويل 230 Cal إلى J: حوّل أولًا Cal إلى cal بالضرب في 1000، ثم حوّل cal إلى J بالضرب في 4.184؛ الناتج التقريبي 9.6×10⁵ J.</li><li>اكتب الوحدة المطلوبة، ثم اضرب في عوامل التحويل بحيث تُلغى الوحدات غير المطلوبة، وراجع رتبة المقدار بالتقريب.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="1-1"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l1-2">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">1-2</span><span class="lesson-title">الحرارة</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">الحرارة انتقال للطاقة بسبب فرق درجة الحرارة، وليست هي نفسها درجة الحرارة التي تعبّر عن الحالة الحرارية للمادة. في المسعر المعزول تكون حرارة الماء المكتسبة مساوية في المقدار لحرارة الجسم المفقودة ومعاكسة لها في الإشارة.</div>
+            <div class="concept-point">الحرارة النوعية c هي كمية الحرارة اللازمة لرفع درجة حرارة 1 g من مادة درجة سلسيوس واحدة، وللماء c = 4.184 J/(g·°C).</div><div class="concept-point">إذا ارتفعت درجة الحرارة يكون q موجبًا (امتصاص حرارة)، وإذا انخفضت يكون q سالبًا (فقد حرارة).</div><div class="concept-point">حرارة التبخر المولية ΔHvap وحرارة الانصهار المولية ΔHfus موجبتان لأنهما عمليتان ماصتان للحرارة.</div><div class="concept-point">العمليات العكسية (التكثف والتجمد) تساوي المقدار العددي وتخالف الإشارة: ΔHvap = −ΔHcond وΔHfus = −ΔHsolid.</div><div class="concept-point">قيم تغير الحالة للماء: ΔHvap = +40.7 kJ/mol، ΔHfus = +6.01 kJ/mol. وللإيثانول 38.6 و4.94، وللميثانول 35.2 و3.22، وللأمونيا 23.3 و5.66 kJ/mol.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">q = c × m × ΔT    (ΔT = Tf − Ti)<br>q_water = −q_object  (في المسعر المعزول تقريبًا)<br>ΔHvap = −ΔHcond    |    ΔHfus = −ΔHsolid</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>لحساب q: حدّد c من الجدول، وحوّل الكتلة إلى g، واحسب ΔT = Tf − Ti، ثم عوّض في q = c × m × ΔT مع تتبع الإشارة.</li><li>لحساب الحرارة النوعية: أعد ترتيب المعادلة إلى c = q / (m × ΔT)، ثم عوّض بالقيم والوحدات واقسم.</li><li>في المسعر: احسب حرارة الماء أولًا، ثم اجعل حرارة الجسم مساوية لها في المقدار ومعاكسة في الإشارة، وبعدها استخرج c للجسم.</li><li>في تغير الحالة: حوّل الكتلة إلى مولات، ثم اضرب عدد المولات في ΔHvap أو ΔHfus، وللعملية العكسية غيّر الإشارة.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="1-2"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l1-3">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">1-3</span><span class="lesson-title">المعادلات الكيميائية الحرارية</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">المعادلة الكيميائية الحرارية تصف التفاعل مع الحالات الفيزيائية للمتفاعلات والنواتج وتبيّن مقدار الحرارة الممتصة أو المنطلقة. عند الضغط الثابت يساوي التغير في المحتوى الحراري ΔHrxn كمية الحرارة q.</div>
+            <div class="concept-point">المحتوى الحراري H هو الطاقة الحرارية المخزنة في مول واحد من المادة تحت ضغط ثابت.</div><div class="concept-point">التفاعل الطارد: Hproducts < Hreactants وتكون ΔH < 0 (يفقد النظام حرارة).</div><div class="concept-point">التفاعل الماص: Hproducts > Hreactants وتكون ΔH > 0 (يكتسب النظام حرارة).</div><div class="concept-point">يجب إثبات الحالات الفيزيائية (s, l, g, aq) لأن تغير الحالة يغير مقدار ΔH.</div><div class="concept-point">قيم ΔHcomb القياسية (kJ/mol): الميثان −891، البروبان −2219، الجلوكوز −2808، الأوكتان −5471، السكروز −5644.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">ΔHrxn = Hproducts − Hreactants = Hfinal − Hinitial<br>q = ΔHrxn  (عند الضغط الثابت)<br>NH4NO3(s) → NH4+(aq) + NO3−(aq)   ΔHrxn = +27 kJ  (ماص)<br>4Fe(s) + 3O2(g) → 2Fe2O3(s)   ΔHrxn = −1625 kJ  (طارد)</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اكتب المعادلة موزونة وأثبت الحالة الفيزيائية لكل مادة.</li><li>حدّد هل الحرارة ممتصة (موجبة) أم منطلقة (سالبة).</li><li>إذا كانت المعطيات بكتلة، حوّل الكتلة إلى مولات ثم اضرب المولات في قيمة الحرارة المولية المناسبة.</li><li>عند تغيير معاملات المعادلة تتغير ΔH بالنسبة نفسها، وعند عكس المعادلة تتغير إشارة ΔH.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="1-3"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l1-4">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">1-4</span><span class="lesson-title">حساب التغير في المحتوى الحراري</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">يمكن حساب ΔH لتفاعل غير مقاس مباشرة باستعمال قانون هس، لأن ΔH يعتمد على الحالة الابتدائية والنهائية لا على مسار التفاعل. كما يُستعمل فرق مجموع حرارات التكوين القياسية عند 25 °C و1 atm.</div>
+            <div class="concept-point">قانون هس يسمح بجمع معادلتين حراريتين أو أكثر مع جمع تغيرات المحتوى الحراري للوصول إلى التفاعل المطلوب.</div><div class="concept-point">ضرب معادلة في معامل يضرب ΔH في المعامل نفسه، وعكس اتجاه المعادلة يعكس إشارة ΔH.</div><div class="concept-point">حرارة التكوين القياسية ΔH°f للعنصر في حالته القياسية (مثل H2, F2, S, O2) تساوي 0.0 kJ/mol.</div><div class="concept-point">قيم نموذجية (kJ/mol): H2S(g) = −21، HF(g) = −273، SO3(g) = −396، SF6(g) = −1220.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">ΔH°rxn = ΣΔH°f(products) − ΣΔH°f(reactants)<br>CH4(g)+2O2(g) → CO2(g)+2H2O(l):  [(−394)+2(−286)] − [(−75)+2(0.0)] = −891 kJ<br>Hess Example:  2S(s) + 3O2(g) → 2SO3(g)   ΔH = −792 kJ</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اكتب التفاعل المطلوب موزونًا وحدّد المواد التي يجب أن تظهر في النتيجة.</li><li>اختر المعادلات المعطاة، واضرب المعاملات أو اعكس المعادلة إذا كانت المادة المطلوبة في الطرف الخطأ.</li><li>غيّر إشارة ΔH عند العكس واضربها عند تغيير المعامل.</li><li>اجمع المعادلات واحذف الأنواع الوسيطة المشتركة بين الطرفين ثم اجمع قيم ΔH.</li><li>في طريقة حرارة التكوين: احسب مجموع النواتج ومجموع المتفاعلات (بعد الضرب في المعاملات) ثم اطرح المتفاعلات من النواتج.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="1-4"></button></div>
+      </div>
+    </details>
+        <div class="apps-box">
+          <h4><i data-lucide="sparkles"></i> تطبيقات من الكتاب</h4>
+          <ul><li>الكمادات الباردة: ذوبان نترات الأمونيوم عملية ماصة للحرارة تسحب الحرارة من المحيط.</li><li>الصحة والغذاء: احتراق السكريات والدهون ينتج حرارة وتُخزن طاقة الجلوكوز في ATP.</li><li>الطاقة الشمسية: الحرارة النوعية العالية للماء تساعد في تخزين الحرارة، والخلايا الكهروضوئية تحول الضوء إلى كهرباء.</li><li>المركبات والوقود: احتراق الأوكتان والميثان والبروبان يحول طاقة الوضع الكيميائية إلى حرارة وشغل، ووقود E85 مزيج من الإيثانول والجازولين.</li><li>المسعر يقيس الحرارة المتبادلة، وتجمد الماء حول المحاصيل يطلق حرارة تحميها من الصقيع.</li></ul>
+        </div>
+      </div>
+      <div class="view-pager">
+        <button type="button" class="pager-btn" data-go="home"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>لوحة البداية</b></span></button>
+        <button type="button" class="pager-btn next" data-go="ch2"><span><small>التالي</small><b>الفصل 2: سرعة التفاعلات الكيميائية</b></span><i data-lucide="arrow-left"></i></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-ch2" data-view="ch2">
+      <div class="view-ch-progress">
+        <div class="vcp-row">
+          <span>تقدمك في هذا الفصل</span>
+          <strong id="vcp-txt-2">0% مكتمل</strong>
+        </div>
+        <div class="mini-bar"><i id="vcp-bar-2"></i></div>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag"><i data-lucide="gauge"></i> الفصل 2 • صفحات الكتاب 48–75</span>
+            <h2>سرعة التفاعلات الكيميائية</h2>
+          </div>
+        </div>
+        <div class="chapter-idea"><i data-lucide="lightbulb"></i><span><b>الفكرة المحورية:</b> سرعة التفاعل هي تغير التركيز مع الزمن، وتفسرها نظرية التصادم من خلال عدد التصادمات واتجاهها وطاقتها. يمكن التحكم فيها بتغيير طبيعة المتفاعلات أو تركيزها أو مساحة السطح أو درجة الحرارة أو باستخدام محفزات ومثبطات، ويُحدَّد قانون السرعة ورتب المتفاعلات تجريبيًا.</span></div>
+        
+    <details class="lesson gsap-reveal" id="l2-1">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">2-1</span><span class="lesson-title">نظرية التصادم وسرعة التفاعل الكيميائي</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">تصف سرعة التفاعل مقدار تغير تركيز مادة متفاعلة أو ناتجة خلال وحدة الزمن، وتفسر نظرية التصادم حدوث التفاعل بضرورة تصادم الجسيمات بالاتجاه الصحيح وطاقة تساوي أو تفوق طاقة التنشيط.</div>
+            <div class="concept-point">تُقاس السرعة عادة بوحدة mol/L·s وتكون دائمًا قيمة موجبة.</div><div class="concept-point">شروط التصادم الفعّال: تصادم الجسيمات، الاتجاه الصحيح، وطاقة مساوية أو أكبر من طاقة التنشيط.</div><div class="concept-point">المعقد المنشط حالة انتقالية غير مستقرة تتكسر فيها روابط وتتكون روابط جديدة.</div><div class="concept-point">كلما زادت طاقة التنشيط قلّت التصادمات الفعّالة فبطؤ التفاعل، وكلما انخفضت تسارع التفاعل.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">Rate(product) = Δ[P]/Δt = ([P]t2 − [P]t1) / (t2 − t1)<br>Rate(reactant) = −Δ[R]/Δt = −([R]t2 − [R]t1) / (t2 − t1)<br>NO مثال: (0.010 − 0.000) / 2.00 = 0.0050 mol/L·s<br>كلوريد البيوتيل: −(0.100 − 0.220) / 4.00 = 0.0300 mol/L·s</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>حدّد المادة التي سيُحسب معدلها: ناتج (إشارة موجبة) أم متفاعل (إشارة سالبة).</li><li>اكتب التركيز الابتدائي عند t1 والنهائي عند t2، واحسب Δ التركيز والفرق الزمني Δt = t2 − t1.</li><li>اقسم تغير التركيز على تغير الزمن مع الإشارة المناسبة.</li><li>وحّد الوحدات وتحقق من أن سرعة التفاعل النهائية موجبة.</li><li>انتبه: السرعة لا تُستخرج مباشرة من معاملات المعادلة الموزونة وحدها.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="2-1"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l2-2">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">2-2</span><span class="lesson-title">العوامل المؤثرة في سرعة التفاعل الكيميائي</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">تتأثر سرعة التفاعل بطبيعة المواد المتفاعلة، وتركيزها، ومساحة سطحها، ودرجة حرارتها، وبوجود المحفزات والمثبطات.</div>
+            <div class="concept-point">طبيعة المتفاعلات: الخارصين يتفاعل مع نترات الفضة أسرع من النحاس لأنه أنشط كيميائيًا.</div><div class="concept-point">التركيز: زيادة عدد الجسيمات في حجم معين تزيد عدد التصادمات فتزداد السرعة.</div><div class="concept-point">مساحة السطح: المسحوق أو السلك ذو المساحة الأكبر يتيح تصادمات أكثر من القطعة الواحدة.</div><div class="concept-point">درجة الحرارة: رفعها يزيد متوسط الطاقة الحركية وعدد التصادمات الفعّالة (زيادة 10 K تضاعف السرعة تقريبًا في المثال المعروض).</div><div class="concept-point">المحفز يخفض طاقة التنشيط ويزيد السرعة دون أن يُستهلك أو يزيد كمية النواتج؛ والإنزيمات محفزات حيوية.</div><div class="concept-point">المثبطات تبطئ التفاعل أو تعطل المحفز، مثل المواد الحافظة ومضادات الأكسدة في الغذاء.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">تحليل تجريبي: غيّر عاملًا واحدًا فقط وثبّت بقية الظروف<br>السرعة العملية ∝ سرعة ظهور الفقاعات أو الكتلة المستهلكة / الزمن</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>غيّر العامل محل الدراسة فقط وثبّت طبيعة المواد والحجم والكتلة وبقية الظروف.</li><li>قس مؤشرًا واضحًا للسرعة (زمن توقف الفقاعات أو الكتلة المستهلكة في الثانية).</li><li>كرر التجربة عند قيم مختلفة ثم فسّر النتيجة باستخدام نظرية التصادم وطاقة التنشيط.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="2-2"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l2-3">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">2-3</span><span class="lesson-title">قوانين سرعة التفاعل الكيميائي</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">قانون السرعة علاقة رياضية تربط سرعة التفاعل بتركيزات المواد المتفاعلة عند درجة حرارة ثابتة، ويُحدَّد تجريبيًا لا من معاملات المعادلة الموزونة.</div>
+            <div class="concept-point">الأس المرتبط بتركيز مادة يمثل رتبة التفاعل بالنسبة لها، والرتبة الكلية = مجموع الأسس (m + n).</div><div class="concept-point">الرتبة الأولى: مضاعفة [A] تضاعف السرعة. الرتبة الثانية: مضاعفة [A] تضاعف السرعة 4 مرات. الرتبة الصفرية: لا تؤثر في السرعة.</div><div class="concept-point">ثابت السرعة k يبقى ثابتًا عند درجة الحرارة نفسها، لكنه يتغير بتغير درجة الحرارة.</div><div class="concept-point">في R = k[H2][NO]²: رتبة أولى لـ H2، رتبة ثانية لـ NO، ورتبة كلية ثالثة.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">R = k[A]^m[B]^n    |    الرتبة الكلية = m + n<br>k = R / ([A]^m[B]^n)    (وحدة k للرتبة الأولى: s⁻¹)<br>تحلل H2O2: R = k[H2O2]   (رتبة أولى)</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اكتب قانون السرعة العام وحدّد تجربتين يتغير فيهما تركيز مادة واحدة فقط.</li><li>احسب عامل تغير التركيز وعامل تغير السرعة: (عامل التركيز)^الرتبة = عامل السرعة.</li><li>كرر المقارنة للمادة الأخرى ثم اكتب قانون السرعة بالرتب المستنتجة.</li><li>اجمع الأسس للرتبة الكلية، ثم أعد ترتيب القانون لإيجاد k وتحقق من وحداته.</li><li>عند التنبؤ بسرعة جديدة، عوّض التركيز الجديد مع إبقاء k ودرجة الحرارة ثابتين.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="2-3"></button></div>
+      </div>
+    </details>
+        <div class="apps-box">
+          <h4><i data-lucide="sparkles"></i> تطبيقات من الكتاب</h4>
+          <ul><li>حفظ الطعام في الثلاجة يبطئ تفاعلات الفساد لأن خفض الحرارة يقلل التصادمات الفعّالة.</li><li>الإنزيمات محفزات تتيح تفاعلات الخلايا عند حرارة الجسم، وتُخزن طاقة هضم الطعام في ATP.</li><li>المثبطات والمواد الحافظة ومضادات الأكسدة تطيل صلاحية الغذاء.</li><li>احتراق الشمعة في أكسجين يقارب 100% أشد إضاءة من احتراقها في الهواء بسبب زيادة التصادمات.</li></ul>
+        </div>
+      </div>
+      <div class="view-pager">
+        <button type="button" class="pager-btn" data-go="ch1"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>الفصل 1: الطاقة والتغيرات الكيميائية</b></span></button>
+        <button type="button" class="pager-btn next" data-go="ch3"><span><small>التالي</small><b>الفصل 3: الاتزان الكيميائي</b></span><i data-lucide="arrow-left"></i></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-ch3" data-view="ch3">
+      <div class="view-ch-progress">
+        <div class="vcp-row">
+          <span>تقدمك في هذا الفصل</span>
+          <strong id="vcp-txt-3">0% مكتمل</strong>
+        </div>
+        <div class="mini-bar"><i id="vcp-bar-3"></i></div>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag"><i data-lucide="scale"></i> الفصل 3 • صفحات الكتاب 76–117</span>
+            <h2>الاتزان الكيميائي</h2>
+          </div>
+        </div>
+        <div class="chapter-idea"><i data-lucide="lightbulb"></i><span><b>الفكرة المحورية:</b> الاتزان الكيميائي ليس توقفًا للتفاعل، بل تساوٍ مستمر بين سرعتي التفاعل الأمامي والعكسي داخل نظام مغلق عند درجة حرارة ثابتة. يفسر مبدأ لوشاتلييه استجابة الاتزان للتغيرات، وتتيح Keq وKsp حساب التراكيز والذوبانية والتنبؤ بالترسيب.</span></div>
+        
+    <details class="lesson gsap-reveal" id="l3-1">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">3-1</span><span class="lesson-title">حالة الاتزان الديناميكي</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">يتحقق الاتزان الديناميكي عندما تتساوى سرعة التفاعل الأمامي مع العكسي داخل نظام مغلق عند درجة حرارة ثابتة، فتثبت التراكيز دون أن تكون متساوية بالضرورة.</div>
+            <div class="concept-point">التفاعل العكسي يحدث في الاتجاهين ويُمثل بسهمين متعاكسين (⇌).</div><div class="concept-point">الاتزان المتجانس: جميع المواد في الحالة الفيزيائية نفسها. غير المتجانس: أكثر من حالة فيزيائية.</div><div class="concept-point">لا تُدرج المواد الصلبة (s) والسوائل النقية (l) في تعبير ثابت الاتزان لأن تركيزها ثابت.</div><div class="concept-point">إذا كانت Keq > 1 غلبت النواتج، وإذا كانت Keq < 1 غلبت المتفاعلات.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">aA + bB ⇌ cC + dD  ⇒  Keq = [C]^c[D]^d / ([A]^a[B]^b)<br>N2(g) + 3H2(g) ⇌ 2NH3(g):  Keq = [NH3]^2 / ([N2][H2]^3)<br>I2(s) ⇌ I2(g):  Keq = [I2(g)]<br>2NaHCO3(s) ⇌ Na2CO3(s) + CO2(g) + H2O(g):  Keq = [CO2][H2O]</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>وازن المعادلة أولًا وحدّد الحالات الفيزيائية لجميع المواد.</li><li>اكتب تراكيز النواتج في البسط والمتفاعلات في المقام.</li><li>ارفع كل تركيز إلى أس يساوي معامله في المعادلة الموزونة.</li><li>احذف المواد الصلبة والسوائل النقية في الاتزان غير المتجانس.</li><li>عوّض تراكيز الاتزان بوحدة mol/L لحساب Keq وفسّر غلبة النواتج أو المتفاعلات.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="3-1"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l3-2">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">3-2</span><span class="lesson-title">العوامل المؤثرة في الاتزان الكيميائي</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">ينص مبدأ لوشاتلييه على أن النظام المتزن يتحرك في الاتجاه الذي يخفف أثر أي جهد يُبذل عليه. التركيز والضغط/الحجم يغيران موضع الاتزان فقط، أما درجة الحرارة فتغير الموضع وقيمة Keq.</div>
+            <div class="concept-point">إضافة متفاعل تزيح الاتزان نحو النواتج، وإزالته تزيحه نحو المتفاعلات (والعكس للناتج).</div><div class="concept-point">زيادة الضغط (تقليل الحجم) تزيح الاتزان نحو عدد مولات الغاز الأقل؛ ولا أثر إذا تساوت مولات الغاز.</div><div class="concept-point">في التفاعل الطارد: إضافة الحرارة تدفعه عكسيًا وخفضها يدفعه أماميًا. في الماص يحدث العكس.</div><div class="concept-point">في N2O4(g) ⇌ 2NO2(g) الماص للحرارة: التسخين يزيد NO2 البني والتبريد يزيد N2O4 عديم اللون.</div><div class="concept-point">العامل الحفاز يسرّع الوصول إلى الاتزان فقط، ولا يغير موضع الاتزان أو Keq أو كمية النواتج.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">CO(g) + 3H2(g) ⇌ CH4(g) + H2O(g)   ΔH° = −206.5 kJ  (طارد)<br>N2O4(g) ⇌ 2NO2(g)   ΔH° = +55.3 kJ  (ماص)</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اكتب معادلة الاتزان وحدّد نوع الجهد: تركيز، حجم/ضغط، أو حرارة.</li><li>طبّق مبدأ لوشاتلييه: ابتعد عن المضاف، اتجه نحو المُزال، واتجه نحو مولات الغاز الأقل عند زيادة الضغط.</li><li>في مسائل الحرارة، حدّد اتجاه التفاعل الطارد والماص من ΔH أو موضع الحرارة.</li><li>لا تغيّر قيمة Keq إلا عند تغير درجة الحرارة فقط.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="3-2"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l3-3">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">3-3</span><span class="lesson-title">استعمال ثوابت الاتزان</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">يصف ثابت حاصل الذائبية Ksp اتزان المركب الأيوني قليل الذوبان مع أيوناته الذائبة في محلول مشبع، وتُقارن قيمته بالحاصل الأيوني Qsp للتنبؤ بتكوّن راسب.</div>
+            <div class="concept-point">إذا كان Qsp < Ksp: لا يتكوّن راسب (غير مشبع). Qsp = Ksp: مشبع. Qsp > Ksp: يتكوّن راسب.</div><div class="concept-point">المادة الصلبة تُحذف من تعبير Ksp، فيعتمد على تراكيز الأيونات الذائبة فقط.</div><div class="concept-point">الأيون المشترك يقلل ذوبانية المركب قليل الذوبان (مثل إضافة SO4²⁻ لتقليل ذوبان BaSO4).</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">BaSO4(s) ⇌ Ba²⁺ + SO4²⁻:  Ksp = [Ba²⁺][SO4²⁻] = 1.1×10⁻¹⁰ (298 K)<br>AgI(s) ⇌ Ag⁺ + I⁻:  Ksp = s² = 8.5×10⁻¹⁷ (298 K)<br>Mg(OH)2(s) ⇌ Mg²⁺ + 2OH⁻:  Ksp = s(2s)² = 4s³ = 5.6×10⁻¹² (298 K)<br>CuCO3(s):  Ksp = 2.5×10⁻¹⁰  ⇒  s = √Ksp ≈ 1.6×10⁻⁵ mol/L</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اكتب معادلة الذوبان الموزونة واكتب Ksp بحذف المادة الصلبة.</li><li>عرّف الذوبانية المولارية s واربط تركيز كل أيون بمعامله (مثل 1:1 ← s²، 1:2 ← 4s³).</li><li>عند خلط محلولين، احسب التراكيز بعد التخفيف بحسب الحجم الكلي ثم احسب Qsp.</li><li>قارن Qsp مع Ksp للحكم على حدوث الترسيب من عدمه.</li><li>في الأيون المشترك، أدخل تركيز الأيون الموجود مسبقًا واستنتج انخفاض الذوبانية.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="3-3"></button></div>
+      </div>
+    </details>
+        <div class="apps-box">
+          <h4><i data-lucide="sparkles"></i> تطبيقات من الكتاب</h4>
+          <ul><li>إنتاج الأمونيا بطريقة هابر للأسمدة والألياف الصناعية والتنظيف.</li><li>استعمال BaSO4 قليل الذوبان في تصوير الجهاز الهضمي بالأشعة السينية مع إضافة Na2SO4 لتقليل امتصاص الباريوم.</li><li>تكيف الجسم في المرتفعات عبر اتزان الهيموغلوبين والأكسجين، وحماية مينا الأسنان بتكوين فلوروأباتيت أقل ذوبانًا.</li><li>تنقية عوادم السيارات بتفاعل محفز يحوّل NO وCO إلى N2 وCO2.</li></ul>
+        </div>
+      </div>
+      <div class="view-pager">
+        <button type="button" class="pager-btn" data-go="ch2"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>الفصل 2: سرعة التفاعلات الكيميائية</b></span></button>
+        <button type="button" class="pager-btn next" data-go="ch4"><span><small>التالي</small><b>الفصل 4: الهيدروكربونات</b></span><i data-lucide="arrow-left"></i></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-ch4" data-view="ch4">
+      <div class="view-ch-progress">
+        <div class="vcp-row">
+          <span>تقدمك في هذا الفصل</span>
+          <strong id="vcp-txt-4">0% مكتمل</strong>
+        </div>
+        <div class="mini-bar"><i id="vcp-bar-4"></i></div>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag"><i data-lucide="hexagon"></i> الفصل 4 • صفحات الكتاب 118–165</span>
+            <h2>الهيدروكربونات</h2>
+          </div>
+        </div>
+        <div class="chapter-idea"><i data-lucide="lightbulb"></i><span><b>الفكرة المحورية:</b> مركبات عضوية من الكربون والهيدروجين فقط؛ الألكانات مشبعة وضعيفة النشاط نسبيًا، والألكينات والألكاينات غير مشبعة وأكثر نشاطًا، وقد تختلف المتشكلات بنائيًا أو فراغيًا، بينما تمنح حلقات البنزين الإلكترونات غير المتمركزة ثباتًا مميزًا.</span></div>
+        
+    <details class="lesson gsap-reveal" id="l4-1">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">4-1</span><span class="lesson-title">مقدمة إلى الهيدروكربونات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">يستطيع الكربون تكوين أربع روابط تساهمية وبناء سلاسل مستقيمة أو متفرعة أو حلقية، مما ينتج تنوعًا هائلًا في الهيدروكربونات المستخرجة من النفط والغاز الطبيعي.</div>
+            <div class="concept-point">المشبعة تحتوي روابط أحادية فقط بين ذرات الكربون؛ غير المشبعة تحتوي رابطة ثنائية أو ثلاثية واحدة على الأقل.</div><div class="concept-point">الميثان CH4 أبسط هيدروكربون ومكون رئيس للغاز الطبيعي.</div><div class="concept-point">التقطير التجزيئي يفصل النفط حسب اختلاف درجات الغليان (الأعلى غليانًا أسفل البرج، والأقل غليانًا أعلاه).</div><div class="concept-point">التكسير الحراري يحول السلاسل الثقيلة إلى جزيئات أصغر مرغوبة في غياب الأكسجين وبوجود عامل مساعد.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">CH4  (الميثان — أبسط هيدروكربون)<br>نماذج التمثيل: صيغة جزيئية • صيغة بنائية • كرة وعصا • نموذج فراغي</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>ميّز بين الصيغة الجزيئية (تبيّن الأعداد فقط) والصيغة البنائية (تبيّن ترتيب اتصال الذرات).</li><li>صنّف المركب: مشبع (روابط أحادية فقط) أم غير مشبع (ثنائية أو ثلاثية).</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="4-1"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l4-2">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">4-2</span><span class="lesson-title">الألكانات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">هيدروكربونات مشبعة غير قطبية تحتوي روابط أحادية فقط، وتزداد درجة غليانها عمومًا بزيادة عدد ذرات الكربون.</div>
+            <div class="concept-point">السلسلة المتجانسة تختلف فيها المركبات المتتابعة بوحدة متكررة –CH2–.</div><div class="concept-point">الألكانات الحلقية أقل بذرتي هيدروجين من الألكان المفتوح المناظر بسبب تكوين الحلقة (مثال: C6H12 مقابل C6H14).</div><div class="concept-point">درجات الغليان: الميثان −161.7 °C، البروبان −42.1 °C، البيوتان −0.5 °C، الهكسان 68.7 °C، الأوكتان 125.7 °C.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">الألكان المفتوح:  CnH2n+2    (مثال الهبتان n=7: C7H16)<br>الألكان الحلقي:   CnH2n      (مثال الهكسان الحلقي: C6H12)</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>حدّد أطول سلسلة كربونية متصلة وسمّها باسم الألكان الموافق.</li><li>رقّم السلسلة من الطرف الأقرب إلى التفرع لإعطاء مجموعات الألكيل أصغر أرقام.</li><li>استعمل ثنائي/ثلاثي/رباعي عند تكرار المجموعة، ورتّب الأسماء هجائيًا.</li><li>اكتب الفواصل بين الأرقام والشرطات بين الأرقام والكلمات؛ وللحلقي أضف البادئة «حلقي».</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="4-2"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l4-3">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">4-3</span><span class="lesson-title">الألكينات والألكاينات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">هيدروكربونات غير مشبعة أكثر نشاطًا كيميائيًا من الألكانات بسبب الرابطة الثنائية (في الألكين) أو الثلاثية (في الألكاين).</div>
+            <div class="concept-point">الرابطة الثنائية تشارك زوجي إلكترونات، والثلاثية تشارك ثلاثة أزواج (سيجما + رابطتي باي).</div><div class="concept-point">يجب تحديد موقع الرابطة في الألكين ذي 4 ذرات كربون أو أكثر (مثل 1-بيوتين و2-بيوتين).</div><div class="concept-point">يُستخدم الإيثاين (الأسيتيلين) في مشاعل لحام الفلزات.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">الألكين (رابطة ثنائية واحدة):  CnH2n<br>الألكاين (رابطة ثلاثية واحدة):  CnH2n−2<br>احتراق الإيثاين:  2C2H2 + 5O2 → 4CO2 + 2H2O</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اختر أطول سلسلة تحتوي الرابطة الثنائية (ين) أو الثلاثية (اين).</li><li>رقّم السلسلة من الطرف الأقرب إلى الرابطة المتعددة واذكر رقم أول ذرة كربون فيها.</li><li>سمّ التفرعات ومواقعها، واستعمل البادئات عند التكرار واجمع الاسم.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="4-3"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l4-4">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">4-4</span><span class="lesson-title">متشكلات الهيدروكربونات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">المتشكلات مركبان أو أكثر لهما الصيغة الجزيئية نفسها لكنهما يختلفان في الصيغة البنائية أو في الترتيب الفراغي ثلاثي الأبعاد.</div>
+            <div class="concept-point">المتشكلات البنائية تختلف في ترتيب اتصال الذرات (مستقيمة مقابل متفرعة).</div><div class="concept-point">المتشكلات الهندسية (سيس/ترانس) تنتج عن عدم حرية الدوران حول الرابطة الثنائية؛ سيس = الجهة نفسها، ترانس = جهتان متقابلتان.</div><div class="concept-point">سيس-2-بيوتين: ينصهر −139 °C ويغلي 3.7 °C. ترانس-2-بيوتين: ينصهر −106 °C ويغلي 0.8 °C.</div><div class="concept-point">الكيرالية: ذرة كربون ترتبط بأربع مجموعات مختلفة فتنتج صورتان مرآتيان غير متطابقتين (D وL) قد تختلف آثارهما الحيوية.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">C4H8  ←  سيس-2-بيوتين و ترانس-2-بيوتين</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>لتمييز متشكلين بنائيين: قارن اتصال الذرات وموضع التفرع.</li><li>لتمييز سيس وترانس: افحص مجموعتي الألكيل حول الرابطة الثنائية.</li><li>لتحديد الكيرالية: ابحث عن ذرة كربون متصلة بأربع ذرات أو مجموعات مختلفة.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="4-4"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l4-5">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">4-5</span><span class="lesson-title">الهيدروكربونات الأروماتية</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">مركبات تحتوي حلقات بنزين (C6H6) تمتاز بثبات عالٍ بسبب توزع الإلكترونات غير المتمركزة على ذرات الكربون الست في الحلقة.</div>
+            <div class="concept-point">الدائرة داخل حلقة البنزين تمثل سحابة إلكترونية مشتركة من 3 أزواج إلكترونية غير متمركزة.</div><div class="concept-point">النفثالين مثال على حلقات أروماتية مندمجة تشترك في ضلع واحد.</div><div class="concept-point">مثال التسمية: 1-إيثيل-2،4-ثنائي ميثيل بنزين.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">البنزين:  C6H6</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>اعتبر حلقة البنزين الهيكل الرئيس وحدّد جميع المجموعات البديلة.</li><li>رقّم الحلقة لتحقيق أصغر مجموعة أرقام للتفرعات.</li><li>رتّب المجموعات المختلفة هجائيًا واكتب الاسم بالفواصل والشرطات.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="4-5"></button></div>
+      </div>
+    </details>
+        <div class="apps-box">
+          <h4><i data-lucide="sparkles"></i> تطبيقات من الكتاب</h4>
+          <ul><li>النفط والغاز الطبيعي مصدران للوقود واللدائن والألياف والمذيبات، ويفصل النفط بالتقطير التجزيئي.</li><li>البروبان للطبخ والتسخين، والبيوتان للقداحات (سام عند استنشاقه)، والأيزوبيوتان للتبريد.</li><li>جهاز هضم الميثان يحول المخلفات العضوية إلى غاز حيوي للتدفئة والكهرباء.</li><li>التولوين يدخل في الطلاء ومخففاته لكنه قد يؤثر في الجهاز العصبي، وبعض الأروماتيات مثل البنزو[با]يرين مسرطنة.</li></ul>
+        </div>
+      </div>
+      <div class="view-pager">
+        <button type="button" class="pager-btn" data-go="ch3"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>الفصل 3: الاتزان الكيميائي</b></span></button>
+        <button type="button" class="pager-btn next" data-go="ch5"><span><small>التالي</small><b>الفصل 5: مشتقات المركبات الهيدروكربونية وتفاعلاتها</b></span><i data-lucide="arrow-left"></i></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-ch5" data-view="ch5">
+      <div class="view-ch-progress">
+        <div class="vcp-row">
+          <span>تقدمك في هذا الفصل</span>
+          <strong id="vcp-txt-5">0% مكتمل</strong>
+        </div>
+        <div class="mini-bar"><i id="vcp-bar-5"></i></div>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag"><i data-lucide="flask-conical"></i> الفصل 5 • صفحات الكتاب 166–207</span>
+            <h2>مشتقات المركبات الهيدروكربونية وتفاعلاتها</h2>
+          </div>
+        </div>
+        <div class="chapter-idea"><i data-lucide="lightbulb"></i><span><b>الفكرة المحورية:</b> يؤدي استبدال هيدروجين الهيدروكربون بمجموعات وظيفية إلى عائلات مختلفة تحدد البنية والتسمية والخواص والتفاعلات: الاستبدال والحذف والإضافة والأكسدة والاختزال والتكثف والبلمرة.</span></div>
+        
+    <details class="lesson gsap-reveal" id="l5-1">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">5-1</span><span class="lesson-title">هاليدات الألكيل وهاليدات الأريل</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">تحل ذرة هالوجين (F, Cl, Br, I) محل هيدروجين في كربون أليفاتي (هاليد ألكيل R–X) أو في حلقة عطرية (هاليد أريل).</div>
+            <div class="concept-point">تزداد درجات الغليان والكثافة عند الانتقال من الفلور إلى اليود لزيادة الإلكترونات الخارجية وقوى التجاذب المؤقتة.</div><div class="concept-point">استُبدلت مركبات CFC بـ HFC في التبريد بسبب تأثيرها في طبقة الأوزون.</div><div class="concept-point">في التسمية نضيف: فلورو، كلورو، برومو، يودو، وتُرتب هجائيًا.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">R–CH3 + X2 → R–CH2X + HX<br>C2H6 + Cl2 → C2H5Cl + HCl<br>R–X + OH⁻ → R–OH + X⁻    |    R–X + NH3 → R–NH2 + HX</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>حدّد أطول سلسلة أو الحلقة العطرية ومواضع الهالوجينات.</li><li>رقّم بأقل أرقام ورتّب أسماء الهالوجينات هجائيًا.</li><li>للتمييز بين ألكيل وأريل: افحص الذرة المرتبطة بالهالوجين مباشرة.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="5-1"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l5-2">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">5-2</span><span class="lesson-title">الكحولات والإيثرات والأمينات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">مجموعات وظيفية تحتوي أكسجين أو نيتروجين وتختلف جذريًا في قدرتها على تكوين روابط هيدروجينية، وبالتالي في الذوبان ودرجة الغليان.</div>
+            <div class="concept-point">الكحولات (–OH) تكوّن روابط هيدروجينية لذلك غليانها وذوبانها في الماء مرتفعان، وتسميتها تنتهي بـ «ول».</div><div class="concept-point">الإيثرات (R–O–R′) لا تكوّن روابط هيدروجينية فيما بينها، لذا غليانها وذوبانها أقل من الكحولات المماثلة.</div><div class="concept-point">الأمينات (R–NH2) أولية أو ثانوية أو ثالثية بحسب عدد هيدروجينات الأمونيا المستبدلة، وتتميز بروائح نفاذة.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">الكحول: R–OH  (الميثانول CH3OH، الإيثانول CH3CH2OH)<br>الإيثر: R–O–R′    |    الأمين الأولي: R–NH2</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>حدّد المجموعة الوظيفية (–OH أو –O– أو –NH2) ورقّم من الطرف الأقرب لها.</li><li>لمقارنة الذوبان والغليان: افحص الروابط الهيدروجينية وطول الجزء الهيدروكربوني غير القطبي.</li><li>لتصنيف الأمين: عدّ مجموعات الكربون المرتبطة بالنيتروجين.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="5-2"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l5-3">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">5-3</span><span class="lesson-title">مركبات الكربونيل</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">تضم مجموعة الكربونيل C=O وتشمل خمس عائلات: الألدهيدات، الكيتونات، الأحماض الكربوكسيلية، الإسترات، والأميدات.</div>
+            <div class="concept-point">الألدهيد: الكربونيل طرفي (نهاية «أل»). الكيتون: الكربونيل في الوسط (نهاية «ون»).</div><div class="concept-point">الحمض الكربوكسيلي (–COOH) قطبي ويتأين ضعيفًا في الماء (حمض ... ويك).</div><div class="concept-point">الإستر (–COO–) ينتج من تكثف حمض وكحول وماء، وكثير منه ذو روائح عطرية.</div><div class="concept-point">الأميد: إحلال نيتروجين محل OH في الحمض؛ اليوريا NH2CONH2 تستعمل في الأسمدة.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">Aldehyde: R–CHO   |   Ketone: R–C(=O)–R′<br>Acid: R–COOH      |   Ester: R–COOR′   |   Amide: R–CONH2<br>تكوّن الإستر:  RCOOH + R′OH → RCOOR′ + H2O</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>حدّد C=O ثم افحص الذرة المجاورة: H (ألدهيد)، كربون (كيتون)، OH (حمض)، OR′ (إستر)، NH2 (أميد).</li><li>في التكثف: صل جزء الحمض بجزء الألكيل عبر الأكسجين واكتب الماء ناتجًا.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="5-3"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l5-4">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">5-4</span><span class="lesson-title">تفاعلات أخرى للمركبات العضوية</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">تصنف معظم التفاعلات العضوية في خمسة أنواع: الاستبدال، الحذف، الإضافة، الأكسدة والاختزال، والتكثف.</div>
+            <div class="concept-point">الحذف يزيل ذرات (مثل H2O أو HX) ويكوّن رابطة متعددة؛ الإضافة عكسه وتكسر الرابطة المتعددة.</div><div class="concept-point">الهدرجة إضافة H2 إلى رابطة متعددة باستخدام محفز مثل البلاتين أو البلاديوم.</div><div class="concept-point">أكسدة الكحول الأولي ← ألدهيد ← حمض كربوكسيلي. الكحول الثانوي ← كيتون (لا يتأكسد بسهولة).</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">حذف HX:  R–CH2–CH2–X → R–CH=CH2 + HX<br>حذف ماء: R–CH2–CH2–OH → R–CH=CH2 + H2O<br>هدرجة:   R–CH=CH2 + H2 → R–CH2–CH3<br>احتراق الإيثان: 2C2H6(g) + 7O2(g) → 4CO2(g) + 6H2O(g)   ΔH = −3120 kJ</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>صنّف التفاعل بمقارنة المتفاعلات والنواتج (استبدال/حذف/إضافة/أكسدة/تكثف).</li><li>تتبّع الرابطة أو المجموعة الوظيفية المتغيرة ثم وازن المعادلة النهائية.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="5-4"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l5-5">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">5-5</span><span class="lesson-title">البوليمرات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">جزيئات ضخمة تتكون من تكرار وحدات صغيرة (مونومرات) بعملية البلمرة بنوعيها: الإضافة والتكثف.</div>
+            <div class="concept-point">بلمرة الإضافة: تفتح الرابطة المزدوجة وتبقى ذرات المونومر كلها دون فقد جزيء صغير (البولي إيثيلين).</div><div class="concept-point">بلمرة التكثف: مونومرات بمجموعتين وظيفيتين أو أكثر مع فقد جزيء صغير غالبًا الماء (النايلون 6,6).</div><div class="concept-point">تساعد رموز البلاستيك (PETE, LDPE, PVC, PP, PS) على فرز المواد وإعادة تدويرها.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">بلمرة الإضافة: nCH2=CH2 → (–CH2–CH2–)n<br>نايلون 6,6: nHOOC–(CH2)4–COOH + nH2N–(CH2)6–NH2 → [–CO–(CH2)4–CO–NH–(CH2)6–NH–]n + nH2O</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>إذا كان للمونومر رابطة مزدوجة: افتحها وكرر الوحدة بين قوسين مع n (إضافة).</li><li>إذا ظهرت مجموعتان وظيفيتان وتحرر ماء أو جزيء صغير: صنّفها كبلمرة تكثف.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="5-5"></button></div>
+      </div>
+    </details>
+        <div class="apps-box">
+          <h4><i data-lucide="sparkles"></i> تطبيقات من الكتاب</h4>
+          <ul><li>صناعة الأسبرين بتفاعل تكثف بين حمض الساليسيليك وحمض الإيثانويك مع تكوين ماء.</li><li>الهدرجة تحوّل الزيوت النباتية إلى دهون مشبعة صلبة مع التنبيه إلى مشكلة متشكلات ترانس.</li><li>الفورمالدهيد لحفظ العينات، والبنزالدهيد والسينامالدهيد للنكهات، والأسيتون كمذيب.</li><li>تطبيق الثوم: الأليسين الناتج عند سحق الثوم الطازج يفعل قنوات الإحساس بالحرارة ويتحلل عند الطبخ.</li></ul>
+        </div>
+      </div>
+      <div class="view-pager">
+        <button type="button" class="pager-btn" data-go="ch4"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>الفصل 4: الهيدروكربونات</b></span></button>
+        <button type="button" class="pager-btn next" data-go="ch6"><span><small>التالي</small><b>الفصل 6: المركبات العضوية الحيوية</b></span><i data-lucide="arrow-left"></i></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-ch6" data-view="ch6">
+      <div class="view-ch-progress">
+        <div class="vcp-row">
+          <span>تقدمك في هذا الفصل</span>
+          <strong id="vcp-txt-6">0% مكتمل</strong>
+        </div>
+        <div class="mini-bar"><i id="vcp-bar-6"></i></div>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag"><i data-lucide="dna"></i> الفصل 6 • صفحات الكتاب 208–237</span>
+            <h2>المركبات العضوية الحيوية</h2>
+          </div>
+        </div>
+        <div class="chapter-idea"><i data-lucide="lightbulb"></i><span><b>الفكرة المحورية:</b> تتكامل البروتينات والكربوهيدرات والليبيدات والأحماض النووية في بناء الخلايا وتخزين الطاقة ونقل المعلومات والقيام بالوظائف الحيوية المختلفة.</span></div>
+        
+    <details class="lesson gsap-reveal" id="l6-1">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">6-1</span><span class="lesson-title">البروتينات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">بوليمرات حيوية من أحماض أمينية ترتبط بروابط ببتيدية (تفاعل تكثف يطلق ماء)، وتنطوي إلى تراكيب ثلاثية الأبعاد تحدد وظيفتها.</div>
+            <div class="concept-point">ثنائي الببتيد = حمضان، عديد الببتيد = 10 أحماض فأكثر، البروتين ≈ 50 حمضًا أمينيًا فأكثر.</div><div class="concept-point">ترتيب الأحماض الأمينية مهم: Phe–Gly يختلف عن Gly–Phe.</div><div class="concept-point">من وظائفها: التحفيز الإنزيمي، النقل (الهيموغلوبين)، الدعم البنائي (الكولاجين والكيراتين)، الإشارات (الأنسولين).</div><div class="concept-point">الإنزيم متخصص بموقعه النشط الذي قد يتغير قليلًا بالمطابقة التأثيرية لخفض طاقة التنشيط.</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">عدد المتتابعات الممكنة:  N = 20^n   (لأربعة أحماض: 20⁴ = 160000)<br>عدد الروابط الببتيدية في سلسلة خطية:  n − 1<br>عدد الأحماض التقريبي ≈ الكتلة المولية للبروتين ÷ متوسط كتلة الحمض الأميني</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>لحساب المتتابعات: حدّد عدد المواقع n ثم احسب 20^n.</li><li>لحساب الروابط الببتيدية: اطرح 1 من عدد الأحماض الأمينية.</li><li>لتقدير العدد من الكتلة: اقسم كتلة البروتين على متوسط كتلة الحمض وقرّب لعدد صحيح.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="6-1"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l6-2">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">6-2</span><span class="lesson-title">الكربوهيدرات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">مركبات تحتوي مجموعات هيدروكسيل متعددة ومجموعة كربونيل، وتزود الكائنات الحية بالطاقة الفورية والمخزنة وبمواد البناء.</div>
+            <div class="concept-point">السكريات الأحادية: الجلوكوز (ألدهيدي)، الفركتوز (كيتوني)، الجالاكتوز.</div><div class="concept-point">السكريات الثنائية (بتكثف ورابطة إيثرية C–O–C): السكروز (جلوكوز + فركتوز)، اللاكتوز (جلوكوز + جالاكتوز)، المالتوز (2 جلوكوز).</div><div class="concept-point">عديدات التسكر (12 وحدة فأكثر): الجليكوجين (تخزين حيواني)، النشا (تخزين نباتي)، السليلوز (بناء جدران النبات ولا يهضمه الإنسان بسهولة).</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">الصيغة العامة:  Cn(H2O)n    |    عدد المتشكلات المحتملة: 2^n<br>M(ثنائي) = M(وحدة 1) + M(وحدة 2) − M(H2O)</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>عند تكوين سكر ثنائي: اجمع كتلتي السكرين الأحاديين واطرح كتلة جزيء ماء واحد.</li><li>لاختبار السكريات المختزلة: استخدم محلول بندكت مع التسخين (لون أصفر أو برتقالي).</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="6-2"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l6-3">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">6-3</span><span class="lesson-title">الليبيدات</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">مركبات غير قطبية تدخل في تكوين الأغشية الخلوية وتخزين الطاقة؛ وتشمل الجليسريدات الثلاثية والليبيدات الفوسفورية والستيرويدات والشموع.</div>
+            <div class="concept-point">الأحماض الدهنية تحتوي غالبًا 12–24 ذرة كربون؛ المشبعة بلا روابط ثنائية، وغير المشبعة تحتوي رابطة ثنائية أو أكثر.</div><div class="concept-point">الجليسرول (3 كربون + 3 OH) يرتبط بـ 3 أحماض دهنية بروابط إسترية (زيت سائل أو دهن صلب).</div><div class="concept-point">في التصبن يتحلل الجليسريد الثلاثي بقاعدة قوية NaOH إلى جليسرول وصابون (طرف قطبي + طرف غير قطبي).</div><div class="concept-point">الليبيدات الفوسفورية تشكّل طبقتين في الأغشية الخلوية، والستيرويدات متعددة الحلقات (الكوليسترول وبعض الهرمونات وفيتامين د).</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">جليسرول + 3 أحماض دهنية → جليسريد ثلاثي + 3H2O<br>التصبن: جليسريد ثلاثي + 3NaOH → جليسرول + 3RCOO⁻Na⁺<br>الهدرجة: C=C + H2 → C–C    |    m = ρ × V</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>في حساب الكتلة m = ρV: وحّد وحدات الحجم والكثافة أولًا (مثل تحويل L إلى mL).</li><li>في الهدرجة: طابق عدد جزيئات H2 مع عدد الروابط الثنائية.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="6-3"></button></div>
+      </div>
+    </details>
+    <details class="lesson gsap-reveal" id="l6-4">
+      <summary>
+        <div class="lesson-title-wrap"><span class="lesson-num">6-4</span><span class="lesson-title">الأحماض النووية</span></div>
+        <div class="lesson-status"><span class="done-dot"><i data-lucide="check"></i></span><i data-lucide="chevron-down" class="chev"></i></div>
+      </summary>
+      <div class="lesson-body">
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="book-open"></i> المفهوم الواضح</span>
+          <div class="concept-grid">
+            <div class="concept-point">بوليمرات من نيوكليوتيدات (قاعدة نيتروجينية + مجموعة فوسفات + سكر خماسي) تحفظ وتنقل المعلومات الوراثية لبناء البروتينات.</div>
+            <div class="concept-point">DNA: سكر منقوص الأكسجين، لولب مزدوج، قواعد (A, T, G, C)، يخزن المعلومات الوراثية.</div><div class="concept-point">RNA: سكر ريبوز، شريط مفرد غالبًا، قواعد (A, U, G, C)، يساعد في تصنيع البروتينات.</div><div class="concept-point">في DNA تكون %A = %T و %G = %C، والشفرة الوراثية في RNA ثلاثية (كل 3 قواعد = حمض أميني واحد).</div>
+          </div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="sigma"></i> العلاقات والمعادلات</span>
+          <div class="formula" dir="ltr" style="text-align:left;line-height:1.85;overflow-x:auto">التكامل في DNA:   A ↔ T    |    G ↔ C<br>عدد الأحماض الأمينية المشفّرة = عدد قواعد RNA ÷ 3</div>
+        </div>
+        <div class="lesson-block">
+          <span class="block-label"><i data-lucide="list-ordered"></i> مسار الحل</span>
+          <ol class="steps"><li>لإيجاد الشريط المكمل: استبدل كل A بـ T وT بـ A وG بـ C وC بـ G مع حفظ الترتيب.</li><li>لحساب النسب: أوجد نسبة الشريك المساوية، ثم استعمل مجموع القواعد الأربع = 100% لإيجاد الباقي.</li><li>لحساب عدد الأحماض الأمينية: اقسم عدد قواعد RNA المخصصة للتشفير على 3.</li></ol>
+        </div>
+        <div class="lesson-foot"><button type="button" class="mark" data-l="6-4"></button></div>
+      </div>
+    </details>
+        <div class="apps-box">
+          <h4><i data-lucide="sparkles"></i> تطبيقات من الكتاب</h4>
+          <ul><li>قياس أثر الحرارة على نشاط إنزيم البطاطس والكبد مع فوق أكسيد الهيدروجين بقياس ارتفاع الرغوة.</li><li>محلول بندكت يكشف عن السكريات المختزلة باللون الأصفر أو البرتقالي عند التسخين.</li><li>التنظيف بالصابون: الطرف غير القطبي يمسك الزيت والطرف القطبي يذوب في الماء.</li><li>تقنيات البيولوجيا الجزيئية لدراسة بقايا حيوية محفوظة واستنتاج تسلسل البروتين من DNA وRNA.</li></ul>
+        </div>
+      </div>
+      <div class="view-pager">
+        <button type="button" class="pager-btn" data-go="ch5"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>الفصل 5: مشتقات المركبات الهيدروكربونية وتفاعلاتها</b></span></button>
+        <button type="button" class="pager-btn next" data-go="lab"><span><small>التالي</small><b>المختبر التفاعلي</b></span><i data-lucide="arrow-left"></i></button>
+      </div>
+    </div>
+
+      <!-- INTERACTIVE LAB VIEW -->
+      <div class="view" id="view-lab" data-view="lab">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-tag"><i data-lucide="flask-conical"></i> المختبر التفاعلي</span>
+              <h2>أدوات حساب وتطبيق لمنهج كيمياء 2-2</h2>
+              <p class="sec-sub">ثلاث أدوات عملية خفيفة تغطي أبرز مسائل المنهج دون تعقيد.</p>
+            </div>
+          </div>
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="lab-tab active" data-ltab="heat"><i data-lucide="flame"></i> حاسبة الحرارة والطاقة</button>
+            <button type="button" class="lab-tab" data-ltab="eq"><i data-lucide="scale"></i> لوشاتلييه والذائبية Ksp</button>
+            <button type="button" class="lab-tab" data-ltab="org"><i data-lucide="dna"></i> الهيدروكربونات و DNA</button>
+          </div>
+          <div class="lab-pane active" id="lpane-heat">
+            <div class="lab-grid-2">
+              <div class="card law-box">
+                <h3>كمية الحرارة: q = c × m × ΔT</h3>
+                <div class="lab-field"><label>الحرارة النوعية c (J/g·°C)</label><input type="number" id="hc" step="0.001" value="4.184"></div>
+                <div class="lab-field"><label>الكتلة m (g)</label><input type="number" id="hm" step="0.1" value="100"></div>
+                <div class="lab-grid-2" style="gap:10px">
+                  <div class="lab-field"><label>Ti الابتدائية (°C)</label><input type="number" id="hti" step="0.1" value="25"></div>
+                  <div class="lab-field"><label>Tf النهائية (°C)</label><input type="number" id="htf" step="0.1" value="40"></div>
+                </div>
+                <div class="lab-result" id="hRes"></div>
+              </div>
+              <div class="card law-box">
+                <h3>محوّل وحدات الطاقة</h3>
+                <div class="lab-field"><label>القيمة</label><input type="number" id="ev" step="any" value="230"></div>
+                <div class="lab-field"><label>الوحدة</label>
+                  <select id="eu">
+                    <option value="Cal">سعرة غذائية (Cal / kcal)</option>
+                    <option value="cal">سعرة (cal)</option>
+                    <option value="J">جول (J)</option>
+                    <option value="kJ">كيلوجول (kJ)</option>
+                  </select>
+                </div>
+                <div class="lab-result" id="eRes"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-pane" id="lpane-eq">
+            <div class="lab-grid-2">
+              <div class="card law-box">
+                <h3>محاكي مبدأ لوشاتلييه</h3>
+                <div class="lab-field"><label>التفاعل</label>
+                  <select id="lcRxn">
+                    <option value="exo">CO(g)+3H2(g) ⇌ CH4(g)+H2O(g) (طارد: ΔH=−206.5 kJ)</option>
+                    <option value="endo">N2O4(g) ⇌ 2NO2(g) (ماص: ΔH=+55.3 kJ)</option>
+                  </select>
+                </div>
+                <div class="lab-field"><label>الجهد المُطبّق</label>
+                  <select id="lcStress">
+                    <option value="addR">إضافة مادة متفاعلة</option>
+                    <option value="remP">إزالة مادة ناتجة</option>
+                    <option value="addP">إضافة مادة ناتجة</option>
+                    <option value="incP">زيادة الضغط (تقليل الحجم)</option>
+                    <option value="heat">رفع درجة الحرارة</option>
+                    <option value="cool">خفض درجة الحرارة</option>
+                    <option value="cat">إضافة عامل حفاز</option>
+                  </select>
+                </div>
+                <div class="lab-result" id="lcRes"></div>
+              </div>
+              <div class="card law-box">
+                <h3>فاحص الترسيب (Qsp مقابل Ksp)</h3>
+                <div class="lab-field"><label>الحاصل الأيوني Qsp (مثال: 2.5e-9)</label><input type="text" id="qspIn" value="2.5e-9" dir="ltr"></div>
+                <div class="lab-field"><label>ثابت الذائبية Ksp (مثال: 1.1e-10)</label><input type="text" id="kspIn" value="1.1e-10" dir="ltr"></div>
+                <div class="lab-result" id="kspRes"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-pane" id="lpane-org">
+            <div class="lab-grid-2">
+              <div class="card law-box">
+                <h3>مولّد صيغ الهيدروكربونات</h3>
+                <div class="lab-field"><label>نوع الهيدروكربون</label>
+                  <select id="hcType">
+                    <option value="alkane">ألكان مفتوح (CnH2n+2)</option>
+                    <option value="cyclo">ألكان حلقي (CnH2n)</option>
+                    <option value="alkene">ألكين — رابطة ثنائية (CnH2n)</option>
+                    <option value="alkyne">ألكاين — رابطة ثلاثية (CnH2n−2)</option>
+                  </select>
+                </div>
+                <div class="lab-field"><label>عدد ذرات الكربون n</label><input type="number" id="hcN" min="1" max="12" value="4"></div>
+                <div class="lab-result" id="hcRes"></div>
+              </div>
+              <div class="card law-box">
+                <h3>مكمّل شريط DNA وحاسبة RNA</h3>
+                <div class="lab-field"><label>تسلسل شريط DNA (A, T, G, C)</label><input type="text" id="dnaIn" value="C-C-G-T-G-G-A-C-A-T-T-A" dir="ltr"></div>
+                <div class="lab-result" id="dnaRes"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view-pager">
+          <button type="button" class="pager-btn" data-go="ch6"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>الفصل 6: المركبات العضوية الحيوية</b></span></button>
+          <button type="button" class="pager-btn next" data-go="laws"><span><small>التالي</small><b>ورقة القوانين</b></span><i data-lucide="arrow-left"></i></button>
+        </div>
+      </div>
+
+      <!-- LAWS VIEW -->
+      <div class="view" id="view-laws" data-view="laws">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-tag"><i data-lucide="sigma"></i> مراجعة مركزة</span>
+              <h2>ورقة القوانين ومسارات الحل</h2>
+              <p class="sec-sub">ملخص القوانين الأساسية كما وردت في ملف كيمياء 2-2.</p>
+            </div>
+          </div>
+          <div class="laws-grid">
+            <div class="card law-box">
+              <h3>الطاقة والحرارة</h3>
+              <ul>
+                <li>كمية الحرارة: <code>q = c × m × ΔT</code> و<code>ΔT = Tf − Ti</code>.</li>
+                <li>التحويل: <code>1 cal = 4.184 J</code>، و<code>1 Cal = 1000 cal</code>، و<code>1 kJ = 1000 J</code>.</li>
+                <li>المسعر المعزول: <code>q_water = −q_object</code>.</li>
+                <li>عند ضغط ثابت: <code>ΔHrxn = q</code> (الماص <code>ΔH &gt; 0</code>، الطارد <code>ΔH &lt; 0</code>).</li>
+                <li>حرارات التكوين: <code>ΔH°rxn = ΣΔH°f(products) − ΣΔH°f(reactants)</code>.</li>
+              </ul>
+            </div>
+            <div class="card law-box">
+              <h3>سرعة التفاعل والاتزان</h3>
+              <ul>
+                <li>متوسط السرعة: <code>Rate = Δ[P]/Δt</code> أو <code>−Δ[R]/Δt</code> (موجبة دائمًا).</li>
+                <li>قانون السرعة: <code>R = k[A]^m[B]^n</code> والرتبة الكلية <code>m + n</code>.</li>
+                <li>ثابت الاتزان: <code>Keq = [C]^c[D]^d / ([A]^a[B]^b)</code> مع حذف (s) و(l).</li>
+                <li>لوشاتلييه: يتغير <code>Keq</code> فقط بتغير درجة الحرارة.</li>
+                <li>الذوبانية: <code>Qsp &gt; Ksp</code> يعني تكوّن راسب.</li>
+              </ul>
+            </div>
+            <div class="card law-box" style="grid-column:1/-1">
+              <h3>المركبات العضوية والحيوية</h3>
+              <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+                <li>الهيدروكربونات: <code>CnH2n+2</code> / <code>CnH2n</code> / <code>CnH2n−2</code>.</li>
+                <li>البروتينات: المتتابعات <code>N = 20^n</code>، الروابط <code>n − 1</code>.</li>
+                <li>الكربوهيدرات: <code>Cn(H2O)n</code>، المتشكلات <code>2^n</code>.</li>
+                <li>الليبيدات: <code>m = ρ × V</code> مع توحيد الوحدات.</li>
+                <li>الأحماض النووية: <code>A ↔ T</code>، <code>G ↔ C</code>، أحماض RNA = <code>عدد القواعد ÷ 3</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="view-pager">
+          <button type="button" class="pager-btn" data-go="lab"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>المختبر التفاعلي</b></span></button>
+          <button type="button" class="pager-btn next" data-go="notes"><span><small>التالي</small><b>ملاحظات سريعة</b></span><i data-lucide="arrow-left"></i></button>
+        </div>
+      </div>
+
+      <!-- QUICK NOTES VIEW (identical to Chemistry 2-1!) -->
+      <div class="view" id="view-notes" data-view="notes">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-tag"><i data-lucide="clipboard-check"></i> ملاحظات سريعة</span>
+              <h2>ملاحظات مهمة قبل الاختبار</h2>
+              <p class="sec-sub">قائمة تحقق ذاتية سريعة تساعدك تتأكدين من إتقان أهم النقاط الأساسية قبل دخول الاختبار.</p>
+            </div>
+            <span class="prog-pill" id="keysCount">0 / 6 جاهز</span>
+          </div>
+          <div class="card gsap-reveal">
+            <div class="note-box imp" style="margin-top:0">
+              <div><span class="note-tag">القاعدة الذهبية</span>افهمي معنى العلاقة أولًا؛ فاختيار القانون الصحيح أهم من التعويض السريع.</div>
+            </div>
+            <div class="keys-list" id="keysList">
+              <label class="key-item"><input type="checkbox"><span>هل كتبتِ المعادلة موزونة وأثبتِّ الحالات الفيزيائية (s, l, g, aq)؟</span></label>
+              <label class="key-item"><input type="checkbox"><span>هل وحّدتِ الوحدات (g/J/K أو mL/L) قبل التعويض في القانون؟</span></label>
+              <label class="key-item"><input type="checkbox"><span>هل تحققتِ من إشارة ΔH (موجبة للماص، سالبة للطارد)؟</span></label>
+              <label class="key-item"><input type="checkbox"><span>هل حذفتِ المواد الصلبة والسوائل النقية من تعبير Keq وKsp؟</span></label>
+              <label class="key-item"><input type="checkbox"><span>هل تذكرتِ أن قيمة Keq لا تتغير إلا بتغير درجة الحرارة فقط؟</span></label>
+              <label class="key-item"><input type="checkbox"><span>هل ميّزتِ بين المجموعات الوظيفية وتكامل القواعد (A↔T, G↔C)؟</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="view-pager">
+          <button type="button" class="pager-btn" data-go="laws"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>ورقة القوانين</b></span></button>
+          <button type="button" class="pager-btn next" data-go="cards"><span><small>التالي</small><b>بطاقات المراجعة</b></span><i data-lucide="arrow-left"></i></button>
+        </div>
+      </div>
+
+      <!-- FLASHCARDS VIEW (exact 3D Flip Grid matching 2-1!) -->
+      <div class="view" id="view-cards" data-view="cards">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-tag"><i data-lucide="layers"></i> مراجعة بصرية</span>
+              <h2>بطاقات المراجعة السريعة (30 بطاقة)</h2>
+              <p class="sec-sub">اقرئي السؤال وأجيبي في ذهنك، ثم اضغطي على البطاقة لتقلبيها بحركة ثلاثية الأبعاد.</p>
+            </div>
+          </div>
+          <div class="fc-filters" id="fcFilters"></div>
+          <div class="fc-grid" id="fcGrid"></div>
+        </div>
+        <div class="view-pager">
+          <button type="button" class="pager-btn" data-go="notes"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>ملاحظات سريعة</b></span></button>
+          <button type="button" class="pager-btn next" data-go="quiz"><span><small>التالي</small><b>بنك الأسئلة</b></span><i data-lucide="arrow-left"></i></button>
+        </div>
+      </div>
+
+      <!-- QUIZ VIEW (exact centered layout matching 2-1!) -->
+      <div class="view" id="view-quiz" data-view="quiz">
+        <div class="wrap">
+          <div class="sec-head" style="justify-content:center;text-align:center">
+            <div>
+              <span class="sec-tag"><i data-lucide="badge-check"></i> اختبري فهمك</span>
+              <h2>بنك الأسئلة التفاعلي (30 سؤالًا)</h2>
+              <p class="sec-sub" style="margin:6px auto 0">يغطي الفصول الستة بتصحيح فوري وشرح مبسّط، مع خيار مراجعة الأخطاء فقط وحفظ التقدم محليًا.</p>
+            </div>
+          </div>
+          <div class="card quiz-card gsap-reveal" id="quizBox"></div>
+        </div>
+        <div class="view-pager">
+          <button type="button" class="pager-btn" data-go="cards"><i data-lucide="arrow-right"></i><span><small>السابق</small><b>بطاقات المراجعة</b></span></button>
+          <button type="button" class="pager-btn next" data-go="home"><span><small>العودة</small><b>لوحة البداية</b></span><i data-lucide="home"></i></button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">جميع الحقوق محفوظة © Rwive | تصميم رويف</footer>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const LS_KEY = "chem22_v1";
+const store = (() => {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch(e) { return {}; }
+})();
+const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e) {} };
+const read = new Set(store.read || []);
+const CH_TOTALS = {"1": 4, "2": 3, "3": 3, "4": 5, "5": 5, "6": 4};
+const VIEW_TITLES = {"home": "لوحة البداية", "lab": "المختبر التفاعلي", "laws": "ورقة القوانين", "notes": "ملاحظات سريعة", "cards": "بطاقات المراجعة", "quiz": "بنك الأسئلة", "ch1": "الفصل 1: الطاقة والتغيرات الكيميائية", "ch2": "الفصل 2: سرعة التفاعلات الكيميائية", "ch3": "الفصل 3: الاتزان الكيميائي", "ch4": "الفصل 4: الهيدروكربونات", "ch5": "الفصل 5: مشتقات المركبات الهيدروكربونية وتفاعلاتها", "ch6": "الفصل 6: المركبات العضوية الحيوية"};
+const FC = [["الفصل 1: ما نص قانون حفظ الطاقة؟", "تتحول الطاقة من صورة إلى أخرى في التفاعل الكيميائي أو العملية الفيزيائية، ولا تُستحدث ولا تفنى."], ["الفصل 1: ما معادلة كمية الحرارة وعلامة q؟", "q = c × m × ΔT حيث ΔT = Tf − Ti؛ الموجب امتصاص حرارة والسالب فقد حرارة."], ["الفصل 1: كم تساوي الحرارة النوعية للماء وعلاقته بالسعر؟", "للماء c = 4.184 J/(g·°C)، وكل 1 cal = 4.184 J، و1 Cal = 1000 cal."], ["الفصل 1: ما الفرق بين ΔH الموجبة والسالبة؟", "الموجبة (ΔH > 0) تفاعل ماص للحرارة، والسالبة (ΔH < 0) تفاعل طارد للحرارة."], ["الفصل 1: كيف نستخدم قانون هس وحرارة التكوين؟", "في هس نعدل المعادلات ونعكس إشارة ΔH عند العكس؛ وفي التكوين: ΔH°rxn = ΣΔH°f(نواتج) − ΣΔH°f(متفاعلات)."], ["الفصل 2: ما شروط التصادم الفعّال؟", "تصادم الجسيمات، بالاتجاه الصحيح، وبطاقة تساوي أو تفوق طاقة التنشيط."], ["الفصل 2: لماذا نضع إشارة سالبة في سرعة استهلاك المتفاعل؟", "لأن تركيز المتفاعل يتناقص فيكون Δ[R] سالبًا، والإشارة السالبة تجعل السرعة المحسوبة موجبة."], ["الفصل 2: ما أثر المحفز في التفاعل؟", "يخفض طاقة التنشيط ويزيد السرعة دون أن يُستهلك أو يغير كمية النواتج أو حرارة التفاعل."], ["الفصل 2: ما معنى الرتبة الثانية في A؟", "مضاعفة تركيز [A] تضاعف سرعة التفاعل أربع مرات (2² = 4)."], ["الفصل 2: متى تتغير قيمة ثابت السرعة k؟", "تبقى ثابتة عند درجة الحرارة نفسها، وتتغير فقط عند تغير درجة الحرارة."], ["الفصل 3: ما شروط الاتزان الديناميكي؟", "نظام مغلق، درجة حرارة ثابتة، واستمرار التفاعلين الأمامي والعكسي بالسرعة نفسها."], ["الفصل 3: ماذا يُحذف من تعبير Keq وKsp؟", "المواد الصلبة (s) والسوائل النقية (l) لأن تراكيزها ثابتة."], ["الفصل 3: ما العامل الوحيد الذي يغيّر قيمة Keq؟", "درجة الحرارة فقط؛ التركيز والضغط والحفاز لا يغيّرون Keq."], ["الفصل 3: كيف نستخدم Qsp وKsp للتنبؤ بالترسيب؟", "إذا كان Qsp > Ksp يتكوّن راسب، وإذا كان Qsp < Ksp لا يتكوّن راسب."], ["الفصل 3: ما أثر الأيون المشترك في الذوبانية؟", "يقلل ذوبانية المركب الأيوني قليل الذوبان عند ثبات درجة الحرارة."], ["الفصل 4: ما الصيغ العامة للألكان والألكين والألكاين؟", "الألكان CnH2n+2، الألكين CnH2n، والألكاين CnH2n−2."], ["الفصل 4: ما الفرق بين الألكان المفتوح والألكان الحلقي؟", "الحلقي صيغته CnH2n (أقل بذرتي هيدروجين من الألكان المفتوح المناظر)."], ["الفصل 4: كيف نميّز بين سيس وترانس؟", "سيس: مجموعتا الألكيل في الجهة نفسها حول الرابطة الثنائية. ترانس: في جهتين متقابلتين."], ["الفصل 4: ما هي الكيرالية؟", "خاصية لجزيء فيه كربون مرتبط بـ 4 مجموعات مختلفة، له صورتان مرآتيان غير متطابقتين."], ["الفصل 4: ما سر ثبات حلقة البنزين C6H6؟", "توزع أزواج الإلكترونات غير المتمركزة على ذرات الكربون الست في الحلقة."], ["الفصل 5: ما الفرق بين هاليد الألكيل وهاليد الأريل؟", "في الألكيل يتصل الهالوجين بكربون أليفاتي، وفي الأريل يتصل بحلقة بنزين/عطرية."], ["الفصل 5: لماذا غليان وذوبان الكحول أعلى من الإيثر؟", "لأن الكحولات تكوّن روابط هيدروجينية فيما بينها ومع الماء، بينما الإيثرات لا تكوّنها فيما بينها."], ["الفصل 5: كيف نفرق بين الألدهيد والكيتون؟", "مجموعة الكربونيل C=O طرفية في الألدهيد ووسط السلسلة في الكيتون."], ["الفصل 5: ما ناتج أكسدة الكحول الأولي والثانوي؟", "الأولي ← ألدهيد ← حمض كربوكسيلي. الثانوي ← كيتون."], ["الفصل 5: ما الفرق بين بلمرة الإضافة والتكثف؟", "الإضافة تفتح رابطة مزدوجة دون فقد جزيء صغير؛ التكثف تفقد غالبًا جزيء ماء (مثل النايلون 6,6)."], ["الفصل 6: كم رابطة ببتيدية وعدد متتابعات سلسلة من 4 أحماض؟", "3 روابط ببتيدية (n−1)، وعدد المتتابعات الممكنة 20⁴ = 160000."], ["الفصل 6: ما مكونات السكروز واللاكتوز والمالتوز؟", "السكروز: جلوكوز + فركتوز. اللاكتوز: جلوكوز + جالاكتوز. المالتوز: وحدتا جلوكوز."], ["الفصل 6: ما ناتج تفاعل التصبن؟", "يتحلل الجليسريد الثلاثي بقاعدة NaOH إلى جليسرول وصابون (RCOO⁻Na⁺)."], ["الفصل 6: ما الفرق بين DNA وRNA في السكر والقواعد؟", "DNA منقوص الأكسجين مع ثايمين T؛ RNA ريبوز مع يوراسيل U."], ["الفصل 6: كيف نحسب عدد الأحماض الأمينية من RNA؟", "نقسم عدد قواعد RNA المخصصة للتشفير على 3 (الشفرة ثلاثية)."]];
+const QS = [{"ch": "الفصل 1", "q": "كم يساوي 1 cal بالجول (J)؟", "o": ["4.184 J", "0.2390 J", "1000 J", "6.01 J"], "a": 0, "e": "1 cal = 4.184 J، بينما 1 J = 0.2390 cal."}, {"ch": "الفصل 1", "q": "إذا كان التغير في المحتوى الحراري ΔHrxn سالبًا فإن التفاعل:", "o": ["طارد للحرارة", "ماص للحرارة", "في حالة اتزان", "معتدل حراريًا"], "a": 0, "e": "ΔH < 0 تعني أن النظام يفقد حرارة إلى المحيط (تفاعل طارد)."}, {"ch": "الفصل 1", "q": "كم تساوي حرارة التكوين القياسية ΔH°f للعنصر في حالته القياسية (مثل O2)؟", "o": ["0.0 kJ/mol", "−396 kJ/mol", "−286 kJ/mol", "+40.7 kJ/mol"], "a": 0, "e": "تُعد قيمة ΔH°f للعنصر في حالته القياسية مساوية للصفر."}, {"ch": "الفصل 1", "q": "ما قيمة ΔHvap للماء المذكورة في الملخص؟", "o": ["+40.7 kJ/mol", "−40.7 kJ/mol", "+6.01 kJ/mol", "−6.01 kJ/mol"], "a": 0, "e": "التبخر عملية ماصة للحرارة وقيمتها للماء +40.7 kJ/mol."}, {"ch": "الفصل 1", "q": "عند عكس اتجاه معادلة حرارية فإن قيمة ΔH:", "o": ["تُعكس إشارتها", "تتضاعف", "تبقى كما هي", "تصبح صفرًا"], "a": 0, "e": "عكس المعادلة يعكس إشارة ΔH، وضربها في معامل يضرب ΔH بالمعامل نفسه."}, {"ch": "الفصل 2", "q": "أي مما يلي ليس من شروط التصادم الفعّال؟", "o": ["وجود حفاز في المعادلة", "تصادم الجسيمات", "الاتجاه الصحيح", "طاقة مساوية أو أكبر من طاقة التنشيط"], "a": 0, "e": "شروط التصادم الفعّال: التصادم، الاتجاه الصحيح، وطاقة كافية."}, {"ch": "الفصل 2", "q": "إذا كان قانون السرعة R = k[H2][NO]² فما الرتبة الكلية للتفاعل؟", "o": ["الثالثة", "الثانية", "الأولى", "الصفرية"], "a": 0, "e": "مجموع الأسس: 1 + 2 = 3."}, {"ch": "الفصل 2", "q": "ماذا يفعل المحفز في التفاعل الكيميائي؟", "o": ["يخفض طاقة التنشيط", "يرفع حرارة التفاعل", "يزيد كمية النواتج", "يُستهلك بالكامل"], "a": 0, "e": "المحفز يوفر مسارًا ذا طاقة تنشيط أقل دون أن يُستهلك أو يغير كمية النواتج."}, {"ch": "الفصل 2", "q": "في تفاعل من الرتبة الثانية بالنسبة للمادة A، عند مضاعفة [A] فإن السرعة:", "o": ["تتضاعف 4 مرات", "تتضاعف مرتين", "تبقى ثابتة", "تنخفض للنصف"], "a": 0, "e": "(عامل التركيز)² = 2² = 4 أضعاف."}, {"ch": "الفصل 2", "q": "ما وحدة ثابت السرعة k لتفاعل من الرتبة الأولى؟", "o": ["s⁻¹", "mol/L·s", "L/mol·s", "mol/L"], "a": 0, "e": "عندما تكون الرتبة الأولى: k = R / [A] وتكون وحدته s⁻¹."}, {"ch": "الفصل 3", "q": "عند الاتزان الكيميائي تكون:", "o": ["سرعة الأمامي = سرعة العكسي", "كميات المتفاعلات = النواتج", "التفاعلات متوقفة تمامًا", "قيمة Keq = 1 دائمًا"], "a": 0, "e": "يتحقق الاتزان عند تساوي السرعتين مع ثبات التراكيز لا بالضرورة تساويها."}, {"ch": "الفصل 3", "q": "ما التعبير الصحيح لثابت الاتزان للتفاعل: I2(s) ⇌ I2(g)؟", "o": ["[I2(g)]", "[I2(g)] / [I2(s)]", "[I2(s)]", "1 / [I2(g)]"], "a": 0, "e": "المواد الصلبة والسوائل النقية تُحذف من تعبير ثابت الاتزان."}, {"ch": "الفصل 3", "q": "في تفاعل غازي متزن، زيادة الضغط (تقليل الحجم) تزيح الاتزان نحو:", "o": ["عدد مولات الغاز الأقل", "عدد مولات الغاز الأكثر", "النواتج دائمًا", "لا تتأثر أبدًا"], "a": 0, "e": "بحسب مبدأ لوشاتلييه يخفف النظام الضغط بالاتجاه نحو مولات الغاز الأقل."}, {"ch": "الفصل 3", "q": "إذا كان Qsp > Ksp فإن المحلول:", "o": ["يكوّن راسبًا", "غير مشبع ولا راسب", "لا يتغير", "يذوب كليًا"], "a": 0, "e": "Qsp > Ksp يعني أن حاصل الأيونات أعلى من الحد المشبع فيتكوّن راسب."}, {"ch": "الفصل 3", "q": "ما أثر إضافة أيون مشترك على ذوبانية ملح قليل الذوبان؟", "o": ["يقلل ذوبانيته", "يزيد ذوبانيته", "لا يؤثر", "يرفع قيمة Keq"], "a": 0, "e": "الأيون المشترك يزيح الاتزان نحو تكوين الصلب فتقل الذوبانية."}, {"ch": "الفصل 4", "q": "ما الصيغة الجزيئية للهبتان (ألكان مفتوح فيه 7 ذرات كربون)؟", "o": ["C7H16", "C7H14", "C7H12", "C7H15"], "a": 0, "e": "CnH2n+2 عند n=7 يعطي C7H16."}, {"ch": "الفصل 4", "q": "الصيغة العامة لألكاين ذي رابطة ثلاثية واحدة هي:", "o": ["CnH2n−2", "CnH2n", "CnH2n+2", "C6H6"], "a": 0, "e": "الألكاين يحوي رابطة ثلاثية وصيغته CnH2n−2."}, {"ch": "الفصل 4", "q": "في متشكلَي 2-بيوتين، عندما تكون مجموعتا الميثيل في الجهة نفسها يسمى المتشكل:", "o": ["سيس", "ترانس", "كيرالي", "أروماتي"], "a": 0, "e": "سيس = في الجهة نفسها، ترانس = في جهتين متقابلتين."}, {"ch": "الفصل 4", "q": "تُعرف الذرة المسؤولة عن الكيرالية بأنها ذرة كربون مرتبطة بـ:", "o": ["4 مجموعات مختلفة", "رابطة ثنائية", "حلقة بنزين", "4 ذرات هيدروجين"], "a": 0, "e": "الكربون غير المتماثل يرتبط بـ 4 ذرات أو مجموعات مختلفة."}, {"ch": "الفصل 4", "q": "تدل الدائرة داخل حلقة البنزين C6H6 على:", "o": ["إلكترونات غير متمركزة", "رابطة أيونية", "ذرة أكسجين", "شحنة موجبة"], "a": 0, "e": "تمثل سحابة إلكترونية مشتركة من 3 أزواج إلكترونية غير متمركزة تمنحه الثبات."}, {"ch": "الفصل 5", "q": "الصيغة العامة لهاليد الألكيل هي:", "o": ["R–X", "R–OH", "R–CHO", "R–COOH"], "a": 0, "e": "حيث X ذرة هالوجين (F, Cl, Br, I) مرتبطة بكربون أليفاتي."}, {"ch": "الفصل 5", "q": "أي المركبات الآتية تكوّن روابط هيدروجينية فيما بينها؟", "o": ["الكحولات", "الإيثرات", "الألكانات", "الألكينات"], "a": 0, "e": "وجود مجموعة –OH يمكّن الكحولات من تكوين روابط هيدروجينية فترتفع درجة غليانها."}, {"ch": "الفصل 5", "q": "تُسمى المركبات ذات الصيغة العامة R–C(=O)–R′ بـ:", "o": ["الكيتونات", "الألدهيدات", "الإسترات", "الأمينات"], "a": 0, "e": "الكربونيل في الكيتون يكون وسط السلسلة بين مجموعتي كربون."}, {"ch": "الفصل 5", "q": "ما ناتج أكسدة الكحول الثانوي؟", "o": ["كيتون", "ألدهيد", "حمض كربوكسيلي", "إستر"], "a": 0, "e": "الكحول الأولي ← ألدهيد ← حمض كربوكسيلي، أما الثانوي ← كيتون."}, {"ch": "الفصل 5", "q": "تفاعل تكوين النايلون 6,6 مع خروج جزيئات ماء هو مثال على:", "o": ["بلمرة التكثف", "بلمرة الإضافة", "الهدرجة", "الهلجنة"], "a": 0, "e": "بلمرة التكثف تحتاج مجموعتين وظيفيتين ويصاحبها فقد جزيء صغير غالبًا الماء."}, {"ch": "الفصل 6", "q": "كم عدد الروابط الببتيدية في سلسلة خطية من 5 أحماض أمينية؟", "o": ["4", "5", "6", "20"], "a": 0, "e": "عدد الروابط الببتيدية = n − 1 = 5 − 1 = 4."}, {"ch": "الفصل 6", "q": "ممّ يتكون السكر الثنائي اللاكتوز؟", "o": ["جلوكوز + جالاكتوز", "جلوكوز + فركتوز", "جلوكوز + جلوكوز", "فركتوز + فركتوز"], "a": 0, "e": "السكروز = جلوكوز + فركتوز، اللاكتوز = جلوكوز + جالاكتوز، المالتوز = 2 جلوكوز."}, {"ch": "الفصل 6", "q": "في تفاعل التصبن يتفاعل الجليسريد الثلاثي مع:", "o": ["قاعدة قوية مثل NaOH", "غاز الهيدروجين H2", "محلول بندكت", "فوق أكسيد الهيدروجين"], "a": 0, "e": "ينتج الجليسرول وأملاح كربوكسيلات الصوديوم (الصابون)."}, {"ch": "الفصل 6", "q": "أي قاعدة نيتروجينية توجد في RNA وتحل محل الثايمين T؟", "o": ["اليوراسيل U", "الأدينين A", "الجوانين G", "السيتوسين C"], "a": 0, "e": "قواعد RNA هي A, U, G, C."}, {"ch": "الفصل 6", "q": "كم عدد الأحماض الأمينية التي يشفرها شريط RNA مكون من 18 قاعدة؟", "o": ["6", "9", "18", "54"], "a": 0, "e": "كل 3 قواعد متتابعة تشفر حمضًا أمينيًا واحدًا: 18 ÷ 3 = 6."}];
+const TOTAL_LESSONS = 24;
+
+function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+
+// Theme
+const themeIcon = $("#themeIcon");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  store.theme = t; save();
+  if(themeIcon) themeIcon.setAttribute("data-lucide", t === "dark" ? "sun" : "moon");
+  refreshIcons();
+}
+applyTheme(store.theme || "light");
+$("#themeBtn")?.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+// Mobile Sidebar Drawer
+const sb = $("#sidebar"), sbBg = $("#sbBackdrop");
+const openSB = () => { sb.classList.add("open"); sbBg.classList.add("show"); };
+const closeSB = () => { sb.classList.remove("open"); sbBg.classList.remove("show"); };
+$("#menuBtn")?.addEventListener("click", openSB);
+$("#sbClose")?.addEventListener("click", closeSB);
+sbBg?.addEventListener("click", closeSB);
+
+// SPA Navigation
+function goView(v){
+  if(!VIEW_TITLES[v]) v = "home";
+  $$(".view").forEach(el => el.classList.toggle("active", el.dataset.view === v));
+  $$(".sb-item").forEach(el => el.classList.toggle("active", el.dataset.go === v));
+  if($("#bcTitle")) $("#bcTitle").textContent = VIEW_TITLES[v];
+  if(location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+  closeSB();
+  window.scrollTo({top:0, behavior:"instant"});
+  refreshIcons();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go]");
+  if(t){ e.preventDefault(); goView(t.dataset.go); }
+});
+
+// Progress Sync (identical to 2-1!)
+function updateProgress(){
+  const doneAll = read.size;
+  const pctAll = Math.round(doneAll / TOTAL_LESSONS * 100);
+  const qTxt = store.lastQuiz ? `${store.lastQuiz.score}/${store.lastQuiz.total} سؤال` : `0/${QS.length} سؤال`;
+  if($("#sbTotalPct")) $("#sbTotalPct").textContent = pctAll + "%";
+  if($("#sbTotalBar")) $("#sbTotalBar").style.width = pctAll + "%";
+  if($("#sbTotalSub")) $("#sbTotalSub").textContent = `${doneAll}/${TOTAL_LESSONS} درس • ${qTxt}`;
+  if($("#progtext")) $("#progtext").textContent = `${doneAll}/${TOTAL_LESSONS} درس • ${qTxt}`;
+  for(let ch=1; ch<=6; ch++){
+    let c = 0; read.forEach(id => { if(id.startsWith(ch + "-")) c++; });
+    const tot = CH_TOTALS[ch], p = Math.round(c / tot * 100);
+    if($(`#pct-${ch}`)) $(`#pct-${ch}`).textContent = p + "%";
+    if($(`#bar-${ch}`)) $(`#bar-${ch}`).style.width = p + "%";
+    if($(`#cnt-${ch}`)) $(`#cnt-${ch}`).textContent = `${c} / ${tot}`;
+    if($(`#sb-ch-${ch}`)) $(`#sb-ch-${ch}`).textContent = `${c}/${tot}`;
+    if($(`#vcp-txt-${ch}`)) $(`#vcp-txt-${ch}`).textContent = `${p}% مكتمل`;
+    if($(`#vcp-bar-${ch}`)) $(`#vcp-bar-${ch}`).style.width = p + "%";
+  }
+}
+
+// Lesson completion toggle buttons (exact 2-1 style!)
+$$(".mark").forEach(btn => {
+  const k = btn.dataset.l;
+  const lessonEl = btn.closest("details.lesson");
+  const sync = () => {
+    const on = read.has(k);
+    btn.className = "mark mark-btn" + (on ? " on" : "");
+    btn.innerHTML = `<i data-lucide="${on?'check-circle-2':'circle'}"></i><span>${on?'تمت المذاكرة':'علّمي الدرس كمنجز'}</span>`;
+    if(lessonEl) lessonEl.classList.toggle("is-done", on);
+  };
+  btn.addEventListener("click", () => {
+    if(read.has(k)) read.delete(k); else read.add(k);
+    store.read = [...read]; save(); sync(); updateProgress(); refreshIcons();
+  });
+  sync();
+});
+
+// Quick Notes checklist persistence
+const noteChecks = $$("#keysList input[type=checkbox]");
+const savedNotes = store.notes || [];
+function syncNotes(){
+  const n = noteChecks.filter(c => c.checked).length;
+  if($("#keysCount")) $("#keysCount").textContent = `${n} / ${noteChecks.length} جاهز`;
+  if($("#sb-notes")) $("#sb-notes").textContent = `${n}/${noteChecks.length}`;
+}
+noteChecks.forEach((cb, i) => {
+  cb.checked = !!savedNotes[i];
+  cb.addEventListener("change", () => {
+    store.notes = noteChecks.map(x => x.checked); save(); syncNotes();
+  });
+});
+syncNotes();
+
+// Lab Tabs & Calculators
+$$(".lab-tab").forEach(t => t.addEventListener("click", () => {
+  $$(".lab-tab").forEach(x => x.classList.toggle("active", x === t));
+  $$(".lab-pane").forEach(x => x.classList.toggle("active", x.id === "lpane-" + t.dataset.ltab));
+}));
+function calcHeat(){
+  const c = parseFloat($("#hc").value) || 0, m = parseFloat($("#hm").value) || 0;
+  const ti = parseFloat($("#hti").value) || 0, tf = parseFloat($("#htf").value) || 0;
+  const dt = tf - ti, q = c * m * dt;
+  const badge = q > 0 ? '<span class="lab-pill endo">ماص للحرارة (q &gt; 0)</span>' : q < 0 ? '<span class="lab-pill exo">طارد للحرارة (q &lt; 0)</span>' : '<span class="lab-pill">لا انتقال حراري</span>';
+  $("#hRes").innerHTML = `<div style="text-align:center">${badge}</div><div class="lab-big">q = ${q.toFixed(1)} J</div><div style="text-align:center;font-size:13px;color:var(--text-muted)">ΔT = ${dt.toFixed(1)} °C &nbsp;•&nbsp; ${(q/1000).toFixed(3)} kJ</div>`;
+}
+["hc","hm","hti","htf"].forEach(id => $("#"+id)?.addEventListener("input", calcHeat));
+calcHeat();
+function calcEnergy(){
+  const v = parseFloat($("#ev").value) || 0, u = $("#eu").value;
+  let J = v;
+  if(u === "cal") J = v * 4.184;
+  else if(u === "Cal") J = v * 1000 * 4.184;
+  else if(u === "kJ") J = v * 1000;
+  $("#eRes").innerHTML = `<div style="display:grid;gap:6px;font-size:14px;direction:ltr;text-align:center"><div><b>${J.toFixed(2)}</b> J</div><div><b>${(J/1000).toFixed(4)}</b> kJ</div><div><b>${(J/4.184).toFixed(2)}</b> cal</div><div><b>${(J/4184).toFixed(4)}</b> Cal (kcal)</div></div>`;
+}
+["ev","eu"].forEach(id => $("#"+id)?.addEventListener("input", calcEnergy));
+calcEnergy();
+function calcLC(){
+  const rxn = $("#lcRxn").value, s = $("#lcStress").value;
+  let dir = "", keq = "تبقى Keq ثابتة (الحرارة لم تتغير)";
+  if(s === "addR" || s === "remP") dir = "ينزاح نحو اليمين (النواتج)";
+  else if(s === "addP") dir = "ينزاح نحو اليسار (المتفاعلات)";
+  else if(s === "incP") dir = rxn === "exo" ? "ينزاح نحو اليمين (4 مولات غاز ← 2 مول)" : "ينزاح نحو اليسار (2 مول غاز ← 1 مول)";
+  else if(s === "heat"){ dir = rxn === "exo" ? "ينزاح نحو اليسار (طارد)" : "ينزاح نحو اليمين (ماص)"; keq = "تتغير قيمة Keq"; }
+  else if(s === "cool"){ dir = rxn === "exo" ? "ينزاح نحو اليمين (طارد)" : "ينزاح نحو اليسار (ماص)"; keq = "تتغير قيمة Keq"; }
+  else if(s === "cat") dir = "لا ينزاح موضع الاتزان (يسرّع الوصول فقط)";
+  $("#lcRes").innerHTML = `<div style="text-align:center;font-weight:800;color:var(--primary);font-size:16px">${dir}</div><div style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:6px">${keq}</div>`;
+}
+["lcRxn","lcStress"].forEach(id => $("#"+id)?.addEventListener("change", calcLC));
+calcLC();
+function calcKsp(){
+  const q = Number($("#qspIn").value.trim()), k = Number($("#kspIn").value.trim());
+  if(!isFinite(q) || !isFinite(k) || q < 0 || k < 0){ $("#kspRes").innerHTML = '<div style="text-align:center;font-size:13px">أدخلي قيمًا علمية صحيحة مثل 1.1e-10</div>'; return; }
+  let msg = "", cls = "lab-pill";
+  if(q > k){ msg = "يتكوّن راسب (Qsp &gt; Ksp)"; cls = "lab-pill exo"; }
+  else if(q < k){ msg = "لا يتكوّن راسب — محلول غير مشبع (Qsp &lt; Ksp)"; cls = "lab-pill endo"; }
+  else{ msg = "محلول مشبع تمامًا (Qsp = Ksp)"; cls = "lab-pill warn"; }
+  $("#kspRes").innerHTML = `<div style="text-align:center"><span class="${cls}">${msg}</span></div>`;
+}
+["qspIn","kspIn"].forEach(id => $("#"+id)?.addEventListener("input", calcKsp));
+calcKsp();
+const NAMES = ["","ميث","إيث","بروب","بيوت","بنت","هكس","هبت","أوكت","نون","ديك","أنديك","دوديك"];
+function calcHC(){
+  const t = $("#hcType").value;
+  let n = Math.max(1, Math.min(12, parseInt($("#hcN").value) || 1));
+  if((t === "alkene" || t === "alkyne") && n < 2) n = 2;
+  if(t === "cyclo" && n < 3) n = 3;
+  let h = 2*n+2, suf = "ان", pref = "", note = "مشبع (روابط أحادية فقط)";
+  if(t === "cyclo"){ h = 2*n; pref = "حلقي "; note = "حلقة مشبعة (أقل بذرتي H من المفتوح)"; }
+  else if(t === "alkene"){ h = 2*n; suf = "ين"; note = "غير مشبع (رابطة ثنائية واحدة)"; }
+  else if(t === "alkyne"){ h = 2*n-2; suf = "اين"; note = "غير مشبع (رابطة ثلاثية واحدة)"; }
+  $("#hcRes").innerHTML = `<div class="lab-big">C<sub>${n}</sub>H<sub>${h}</sub></div><div style="text-align:center;font-weight:800;font-size:15px">${pref + NAMES[n] + suf}</div><div style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:4px">${note}</div>`;
+}
+["hcType","hcN"].forEach(id => $("#"+id)?.addEventListener("input", calcHC));
+calcHC();
+function calcDNA(){
+  const raw = ($("#dnaIn").value || "").toUpperCase().replace(/[^ATGC]/g, "");
+  if(!raw){ $("#dnaRes").innerHTML = '<div style="text-align:center;font-size:13px">أدخلي قواعد DNA: A, T, G, C</div>'; return; }
+  const map = {A:"T", T:"A", G:"C", C:"G"};
+  const comp = [...raw].map(c => map[c]).join("-");
+  const len = raw.length, cnt = {A:0,T:0,G:0,C:0};
+  [...raw].forEach(c => cnt[c]++);
+  const codons = Math.floor(len / 3), rem = len % 3;
+  $("#dnaRes").innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;margin-bottom:4px">الشريط المكمل في DNA (${len} قاعدة)</div><div class="dna-seq-out">${comp}</div><div class="pct-chips"><div class="pct-chip"><b>${(cnt.A/len*100).toFixed(0)}%</b><span>A (${cnt.A})</span></div><div class="pct-chip"><b>${(cnt.T/len*100).toFixed(0)}%</b><span>T (${cnt.T})</span></div><div class="pct-chip"><b>${(cnt.G/len*100).toFixed(0)}%</b><span>G (${cnt.G})</span></div><div class="pct-chip"><b>${(cnt.C/len*100).toFixed(0)}%</b><span>C (${cnt.C})</span></div></div><div style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:10px">عدد الأحماض الأمينية التقريبي: <b>${codons}</b>${rem?` (بقي ${rem} قاعدة غير مكتملة)`:""}</div>`;
+}
+$("#dnaIn")?.addEventListener("input", calcDNA);
+calcDNA();
+
+// 3D Flip Flashcards Grid (exact match to 2-1!)
+const fcCats = ["الكل","الفصل 1","الفصل 2","الفصل 3","الفصل 4","الفصل 5","الفصل 6"];
+let activeFcCat = "الكل";
+const fcCatOf = q => (q.match(/^(الفصل \d+)/) || ["", "عام"])[1];
+function renderFcFilters(){
+  const box = $("#fcFilters"); box.innerHTML = "";
+  fcCats.forEach(cat => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (activeFcCat === cat ? " active" : "");
+    b.textContent = cat;
+    b.onclick = () => { activeFcCat = cat; renderFcFilters(); renderFcGrid(); };
+    box.appendChild(b);
+  });
+}
+function renderFcGrid(){
+  const grid = $("#fcGrid"); grid.innerHTML = "";
+  const list = activeFcCat === "الكل" ? FC : FC.filter(([q]) => fcCatOf(q) === activeFcCat);
+  list.forEach(([q, a]) => {
+    const cat = fcCatOf(q);
+    const d = document.createElement("div");
+    d.className = "fc"; d.tabIndex = 0; d.setAttribute("role", "button");
+    d.innerHTML = `<div class="fc-inner"><div class="fc-face fc-front"><span class="fc-cat">${cat}</span><span>${q.replace(/^الفصل \d+:\s*/, "")}</span><span class="fc-hint"><i data-lucide="rotate-cw"></i> اضغطي للقلب</span></div><div class="fc-face fc-back">${a}</div></div>`;
+    const flip = () => d.classList.toggle("flip");
+    d.onclick = flip;
+    d.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); flip(); } };
+    grid.appendChild(d);
+  });
+  refreshIcons();
+}
+renderFcFilters();
+renderFcGrid();
+
+// Quiz Engine (exact 2-1 flow!)
+let qPool = [], qPos = 0, qScore = 0, qWrong = [], qAnswered = false;
+function startQuiz(pool){
+  qPool = pool.map(item => {
+    const opts = item.o.map((txt, i) => ({txt, ok: i === item.a}));
+    for(let i=opts.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
+    return {ch:item.ch, q:item.q, e:item.e, opts};
+  });
+  qPos = 0; qScore = 0; qWrong = []; qAnswered = false; renderQuiz();
+}
+function renderQuiz(){
+  const box = $("#quizBox");
+  if(qPos >= qPool.length){
+    const pct = Math.round(qScore / qPool.length * 100);
+    store.lastQuiz = {score: qScore, total: qPool.length}; save(); updateProgress();
+    box.innerHTML = `<div style="text-align:center;padding:24px 10px">
+      <div style="font-size:44px;font-weight:900;color:var(--primary)">${pct}%</div>
+      <h3 style="margin:8px 0">أحسنتِ! نتيجتك ${qScore} من ${qPool.length}</h3>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+        ${qWrong.length ? `<button type="button" class="btn btn-primary" id="retryWrong">إعادة الأخطاء فقط (${qWrong.length})</button>` : ""}
+        <button type="button" class="btn btn-secondary" id="restartQuiz">إعادة الاختبار كاملًا</button>
+      </div></div>`;
+    $("#retryWrong")?.addEventListener("click", () => startQuiz(qWrong));
+    $("#restartQuiz")?.addEventListener("click", () => startQuiz(QS));
+    return;
+  }
+  const cur = qPool[qPos];
+  const pct = Math.round(qPos / qPool.length * 100);
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--text-muted)">
+      <span><b>${cur.ch}</b> • سؤال ${qPos+1} من ${qPool.length}</span>
+      <span>النتيجة: <b>${qScore}</b></span>
+    </div>
+    <div class="mini-bar" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
+    <h3 style="font-size:18px;line-height:1.55;margin:0 0 16px">${cur.q}</h3>
+    <div style="display:grid;gap:10px" id="qOpts">
+      ${cur.opts.map((o,i) => `<button type="button" class="opt-btn" data-i="${i}" style="text-align:right;padding:12px 16px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14.5px;cursor:pointer">${o.txt}</button>`).join("")}
+    </div>
+    <div id="qExp" style="margin-top:14px"></div>
+    <div style="margin-top:16px;display:flex;justify-content:flex-end">
+      <button type="button" class="btn btn-primary" id="qNextBtn" style="display:none">${qPos+1===qPool.length?"عرض النتيجة":"السؤال التالي"} <i data-lucide="arrow-left"></i></button>
+    </div>`;
+  qAnswered = false;
+  $$("#qOpts .opt-btn").forEach(btn => btn.addEventListener("click", () => {
+    if(qAnswered) return;
+    qAnswered = true;
+    const picked = cur.opts[+btn.dataset.i];
+    $$("#qOpts .opt-btn").forEach((b,idx) => {
+      b.disabled = true;
+      if(cur.opts[idx].ok){ b.style.background = "var(--pastel-sage)"; b.style.borderColor = "#4D7C52"; b.style.color = "#162417"; }
+      else if(b === btn){ b.style.background = "var(--pastel-pink)"; b.style.borderColor = "#9E3C6A"; b.style.color = "#3D1428"; }
+    });
+    if(picked.ok) qScore++;
+    else qWrong.push({ch:cur.ch, q:cur.q, o:cur.opts.map(x=>x.txt), a:cur.opts.findIndex(x=>x.ok), e:cur.e});
+    $("#qExp").innerHTML = `<div style="padding:12px 14px;border-radius:12px;background:var(--plate-well,rgba(15,23,42,.04));font-size:14px;line-height:1.7"><b>${picked.ok?"إجابة صحيحة!":"إجابة غير صحيحة:"}</b> ${cur.e}</div>`;
+    $("#qNextBtn").style.display = "inline-flex";
+    refreshIcons();
+  }));
+  $("#qNextBtn").addEventListener("click", () => { qPos++; renderQuiz(); });
+  refreshIcons();
+}
+startQuiz(QS);
+updateProgress();
+goView((location.hash || "").replace("#", "") || "home");
+</script>
+</body>
+</html>
